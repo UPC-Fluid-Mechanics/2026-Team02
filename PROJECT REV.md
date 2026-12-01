@@ -1,4 +1,4 @@
-# Theoretical design of an axial fan for tunnel ventilation (SODECA THT/IMP-LS-UNI-50-2/4T-6-F400)
+# Theoretical design of an axial fan for tunnel ventilation (SODECA THT/IMP-C-UNI-50-2/4T-6-F400)
 
 ## 1.- Dimensions
 
