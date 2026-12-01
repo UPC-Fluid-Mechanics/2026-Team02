@@ -8,7 +8,7 @@ The reference machine is a unidirectional axial jet fan used for tunnel and car 
 
 The manufacturer provides the following overall dimensions for the THT/IMP-C-50 model:
 
-![Preliminary airflow measurement arrangement](images/Experimentation/SODECA fan.png)
+![Preliminary airflow measurement arrangement](images/Experimentation/SODECA_fan.png)
 
 *Figure 1. Dimensional drawing of the commercial SODECA fan. Source: SODECA, THT/IMP technical catalogue, page 5.* 
 
