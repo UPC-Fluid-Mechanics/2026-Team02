@@ -1,4 +1,4 @@
-# Theoretical design of an axial fan for tunnel ventilation (SODECA THT/IMP-C-UNI-50-2/4T-6-F400)
+# Theoretical design of an axial fan for tunnel ventilation (SODECA THT/IMP-C-UNI-50-2/4T-6)
 
 ## 1.- Dimensions
 
@@ -6,11 +6,11 @@ The reference machine is a unidirectional axial jet fan used for tunnel and car 
 
 ### 1.1.- Commercial assembly dimensions
 
-The manufacturer provides the following overall dimensions for the THT/IMP-LS-50 model:
+The manufacturer provides the following overall dimensions for the THT/IMP-C-50 model:
 
 <img width="1000" alt="Dimensions Fan" src="https://github.com/user-attachments/assets/c1c9b665-8b0b-4547-bff5-b25fd3dc717a" />
 
-*Figure 1. Dimensional drawing of the commercial SODECA fan. Source: SODECA, THT/IMP technical catalogue, page 5. **[TO VERIFY]** Confirm the drawing and model variant match the selected commercial reference.*
+*Figure 1. Dimensional drawing of the commercial SODECA fan. Source: SODECA, THT/IMP technical catalogue, page 5. 
 
 | Dimension | Value (mm) |
 |:--|--:|
@@ -57,7 +57,7 @@ $$
 
 ## 2.- Performance and operating requirements
 
-The commercial reference is the SODECA THT/IMP-LS-UNI-50-2/4T-6-F400, an axial jet fan that supplies momentum to the surrounding air to promote longitudinal ventilation.
+The commercial reference is the SODECA THT/IMP-C-UNI-50-2/4T-6, an axial jet fan that supplies momentum to the surrounding air to promote longitudinal ventilation.
 
 The performance data about the fan presented:
 
@@ -129,7 +129,7 @@ Because provisional $\Delta p_{0,est}=p_{d,jet}$, the idealized hydraulic power 
 
 ## 4.- Applications
 
-According to the manufacturer, THT/IMP-type axial jet fans are intended to generate high-velocity jets for ventilation and, for appropriately certified variants, smoke-control applications in enclosed spaces such as car parks. This project uses the commercial SODECA fan as a reference for **tunnel longitudinal ventilation**, where the jet transfers momentum to the surrounding air and assists in pollutant dilution and air movement. The model designation used in the project contains **F400**.
+According to the manufacturer, THT/IMP-type axial jet fans are intended to generate high-velocity jets for ventilation and, for appropriately certified variants, smoke-control applications in enclosed spaces such as car parks. This project uses the commercial SODECA fan as a reference for **tunnel longitudinal ventilation**, where the jet transfers momentum to the surrounding air and assists in pollutant dilution and air movement.
 
 Reference: [SODECA official website](https://www.sodeca.com). 
 
