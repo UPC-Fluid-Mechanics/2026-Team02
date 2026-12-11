@@ -558,7 +558,6 @@ The ten radial stations are equally spaced from hub to tip. The following tables
 
 The chord decreases from 59 mm at the hub to a minimum of 32 mm at S03–S04 and then increases to 81 mm at the tip. This distribution follows from the chosen swirl law and diffusion criterion. The required lift coefficients range from 0.6314 to 0.8370, below the adopted upper screening value of 1. The local Reynolds numbers range from 40,957 to 217,347; the low Reynolds numbers near the inner span make drag prediction particularly important.
 
-The notebook calculates solidity and Reynolds number before rounding the displayed chord to the nearest millimetre. Re-evaluating $Re_l$ with the exported rounded chords changes it by at most 1.29% (S03). The present D4 iteration retains the original D3 Reynolds numbers and solidity for consistency with the previous analysis. This approximation must be checked before the final CAD/CFD geometry is frozen. With the course viscosity, the diameter-based Reynolds number in Section 6 would be $5.013\times10^5$, rather than the preliminary $4.99\times10^5$.
 
 ### 10.2.- Direct radial equilibrium analysis (D3 — verification)
 
