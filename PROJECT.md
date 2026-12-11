@@ -572,7 +572,7 @@ f_1(r)=\frac{\tan\beta_2}{r(1+\tan^2\beta_2)}\frac{d(r\tan\beta_2)}{dr},\qquad
 f_2(r)=\frac{2\omega\tan\beta_2}{1+\tan^2\beta_2}.
 $$
 
-The integration constant is adjusted iteratively to satisfy the imposed flow rate, using under-relaxation of 0.5 and a relative convergence tolerance of $10^{-6}$. The reconstructed tangential component is $c_\theta=\omega r-c_x\tan\beta_2$. The ideal pressure rise is calculated using Euler's equation.
+The ideal pressure rise is calculated using Euler's equation.
 
 | Verification quantity | Result |
 |:--|--:|
