@@ -450,9 +450,9 @@ $$
 
 The preliminary chord of 57.5 mm and the target diffusion factor of approximately 0.29 provide the starting point for the subsequent radial design. The value of $DF=0.29$ is retained in D3, but the chord, solidity and flow angles are allowed to vary along the span. The preliminary incidence above is based on the inlet relative flow angle; the isolated-airfoil angle of attack used in D4 is instead referenced to the mean relative flow angle.
 
-## 10.- Radial analysis, mean-line corrections, blade and rotor design (Release 2)
+## 10.- Radial analysis, mean-line corrections, blade and rotor design.
 
-The Release 2 theoretical design follows the D3 and D4 course notebooks. The inverse radial equilibrium problem establishes the required spanwise distribution of velocities, blade chords and aerodynamic loading. The direct problem checks the numerical consistency of the resulting velocity field. The individual blade sections are then generated and evaluated with NeuralFoil, and their operating points are corrected to account for the local drag coefficients. All results in this section correspond to the nominal low-speed design point of 1445 rpm.
+The inverse radial equilibrium problem establishes the required spanwise distribution of velocities, blade chords and aerodynamic loading. The direct problem checks the numerical consistency of the resulting velocity field. The individual blade sections are then generated and evaluated with NeuralFoil, and their operating points are corrected to account for the local drag coefficients. All results in this section correspond to the nominal low-speed design point of 1445 rpm.
 
 ### 10.1.- Radial equilibrium design (D3 — inverse problem)
 
