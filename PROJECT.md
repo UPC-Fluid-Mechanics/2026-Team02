@@ -2,11 +2,11 @@
 
 ## 1.- Dimensions
 
-The reference machine is a unidirectional axial jet fan used for tunnel and car park ventilation. The nominal commercial impeller diameter is 500 mm. Theoretical design calculations use the **dimensions measured in the group's CAD assembly**, rather than replacing those dimensions with the nominal catalogue designation.
+The SODECA THT/IMP-C-UNI-50-2/4T-6 is a unidirectional axial jet fan with a nominal diameter of 500 mm. The design uses the measured CAD dimensions.
 
 ### 1.1.- Commercial assembly dimensions
 
-The manufacturer provides the following overall dimensions for the THT/IMP-C-50 model:
+The manufacturer specifies the following assembly dimensions:
 
 ![Preliminary airflow measurement arrangement](images/Experimentation/SODECA_fan.png)
 
@@ -26,7 +26,7 @@ The manufacturer provides the following overall dimensions for the THT/IMP-C-50 
 
 ### 1.2.- CAD rotor dimensions and design section
 
-The following geometrical information was provided from CAD measurements:
+The rotor dimensions are obtained from the group's CAD assembly:
 
 | Parameter | Symbol | Value |
 |:--|:--:|--:|
@@ -40,7 +40,7 @@ The following geometrical information was provided from CAD measurements:
 | Arithmetic mean radius | $r_m=(r_t+r_h)/2$ | 156.125 mm |
 | Root-mean-square radius | $r_{m,RMS}=\sqrt{(r_t^2+r_h^2)/2}$ | 180.65 mm |
 
-**Assumption 1:** The rotor and hub are represented as concentric circular sections, and local flow blockage by blade thickness is neglected when calculating the preliminary annular passage area.
+**Assumption 1:** Concentric rotor and hub; blade blockage is neglected in the annular area calculation.
 
 $$
 A=\frac{\pi}{4}(D_t^2-D_h^2)
@@ -48,7 +48,7 @@ A=\frac{\pi}{4}(D_t^2-D_h^2)
 =\boxed{0.178290\;\mathrm{m^2}}.
 $$
 
-The geometric circular area associated with the stated 514 mm outlet diameter is:
+The geometric outlet area is:
 
 $$
 A_{out,geom}=\frac{\pi}{4}(0.514)^2
@@ -57,9 +57,7 @@ $$
 
 ## 2.- Performance and operating requirements
 
-The commercial reference is the SODECA THT/IMP-C-UNI-50-2/4T-6, an axial jet fan that supplies momentum to the surrounding air to promote longitudinal ventilation.
-
-The operating data recorded by the group for the low-speed setting are summarized below. The present theoretical design is restricted to this operating point:
+The design is based on the low-speed operating point of the commercial SODECA fan.
 
 | Parameter | Value |
 |:--|--:|
@@ -70,16 +68,14 @@ The operating data recorded by the group for the low-speed setting are summarize
 
 *Table 1. Previously recorded data attributed to SODECA QuickFan.*
 
-The reference flow rate is converted to SI units. The outlet velocity is subsequently used to establish a provisional pressure target, not a measured rotor pressure rise. 
+The reference airflow and preliminary pressure target are calculated as follows:
 
 $$
 Q=\frac{9770}{3600}=\boxed{2.713889\;\mathrm{m^3/s}},\qquad
 N=1445\;\mathrm{rpm}.
 $$
 
-**Assumption 3:** The preliminary D1/D2 calculations use $\rho=1.20\;\mathrm{kg/m^3}$ and $\mu=1.81\times10^{-5}\;\mathrm{Pa\,s}$. For D3 and D4, the kinematic viscosity specified in the course notebook is retained: $\nu=1.50\times10^{-5}\;\mathrm{m^2/s}$, equivalent to $\mu=1.80\times10^{-5}\;\mathrm{Pa\,s}$ at the adopted density. The resulting small difference in Reynolds number is documented in Section 10.
-
-The dynamic pressure corresponding to the **nominal outlet jet velocity** is:
+**Assumption 3:** D1/D2 use $\rho=1.20\;\mathrm{kg/m^3}$ and $\mu=1.81\times10^{-5}\;\mathrm{Pa\,s}$. D3/D4 retain the course value $\nu=1.50\times10^{-5}\;\mathrm{m^2/s}$ ($\mu=1.80\times10^{-5}\;\mathrm{Pa\,s}$).
 
 $$
 p_{d,jet}=\frac12\rho v_{jet}^2
@@ -87,9 +83,9 @@ p_{d,jet}=\frac12\rho v_{jet}^2
 =\boxed{102.966\;\mathrm{Pa}}.
 $$
 
-**Assumption 4 (preliminary pressure model):** Only for the purpose of calculating an initial D1/D2 design point, **$\Delta p_{0,est}=p_{d,jet}=102.966\;\mathrm{Pa}$** is adopted as a provisional idealized rotor total-pressure rise. 
+**Assumption 4:** The jet dynamic pressure is adopted as a provisional rotor total-pressure target, $\Delta p_{0,est}=102.966$ Pa, not a measured pressure rise.
 
-As a consistency check, the geometric circular outlet area gives:
+Outlet velocity consistency check:
 
 $$
 \frac{Q}{A_{out,geom}}
@@ -97,17 +93,13 @@ $$
 =13.079\;\mathrm{m/s}\approx13.1\;\mathrm{m/s}.
 $$
 
-This agreement supports the **geometric area used to report nominal jet velocity**.
-
-Figure 2 illustrates this general concept. It is included as a theoretical reference and does not represent the performance of the selected SODECA fan.
-
 <img width="329" height="297" alt="Generic fan characteristic curves" src="https://github.com/user-attachments/assets/dff147b8-1ce6-42f5-a30b-d37b3cbed890" />
 
 *Figure 2. Generic fan characteristic curves; these are not measured curves of the selected SODECA fan.*
 
 ## 3.- Preliminary power estimate
 
-The estimated jet power is:
+Jet power and electrical input are estimated at the reference operating point.
 
 $$
 P_{jet}=Q\,p_{d,jet}
@@ -115,7 +107,7 @@ P_{jet}=Q\,p_{d,jet}
 =\boxed{279.44\;\mathrm{W}}.
 $$
 
-**Assumption 5:** The preliminary global jet-power-to-electrical-input efficiency is $\eta_{jet,overall}=0.50$, solely for an illustrative estimate; this is **not** a measured efficiency or a value confirmed by the manufacturer.
+**Assumption 5:** An illustrative overall jet-power efficiency of $\eta_{jet,overall}=0.50$ is adopted.
 
 $$
 P_{electrical,est}=\frac{P_{jet}}{\eta_{jet,overall}}
@@ -123,19 +115,19 @@ P_{electrical,est}=\frac{P_{jet}}{\eta_{jet,overall}}
 =\boxed{558.88\;\mathrm{W}\approx0.56\;\mathrm{kW}}.
 $$
 
-SODECA stated a low-speed installed motor rating of 1.30 kW. The estimated 0.56 kW must not be presented as a verified measured consumption.
+The installed low-speed motor rating is 1.30 kW. The calculated 0.56 kW is an estimate, not measured electrical consumption.
 
-Because provisional $\Delta p_{0,est}=p_{d,jet}$, the idealized hydraulic power $Q\Delta p_{0,est}$ is numerically also 279.44 W. This numerical equality is a consequence of **Assumption 4**, not an independently measured hydraulic performance result.
+Under Assumption 4, the provisional hydraulic power $Q\Delta p_{0,est}$ is also 279.44 W.
 
 ## 4.- Applications
 
-According to the manufacturer, THT/IMP-type axial jet fans are intended to generate high-velocity jets for ventilation and, for appropriately certified variants, smoke-control applications in enclosed spaces such as car parks. This project uses the commercial SODECA fan as a reference for **tunnel longitudinal ventilation**, where the jet transfers momentum to the surrounding air and assists in pollutant dilution and air movement.
+The selected SODECA jet fan is intended for longitudinal tunnel ventilation. Its high-velocity jet transfers momentum to the surrounding air. THT/IMP variants are also used in car parks and, where certified, smoke-control applications.
 
 Reference: [SODECA official website](https://www.sodeca.com). 
 
 ## 5.- Examples of other axial jet fans for tunnel ventilation
 
-These products were selected by the group as commercial comparisons based principally on reported dynamic pressure. Their stated pressure values must not automatically be treated as rotor total-pressure rise.
+Commercial jet fans are compared using reported dynamic pressure, not rotor total-pressure rise.
 
 | Manufacturer and model | Rotational speed (rpm) | Estimated dynamic pressure (Pa) | Diameter | Airflow (m³/h) |
 |:--|--:|--:|--:|--:|
@@ -151,10 +143,9 @@ Zitrón: https://zitron.com/?lang=es
 
 Soler & Palau: https://www.solerpalau.com/es-es/
 
-
 ## 6.- Dimensionless parameters and position in the Cordier diagram
 
-This section follows the definitions presented in the D1 notebook and in Dixon and Hall (Chapter 2). The reference length is the **measured rotor diameter $D=D_t=0.494$ m** and the operating point is **1445 rpm only**.
+The D1 dimensionless parameters follow Dixon and Hall (Chapter 2), using $D=0.494$ m and $N=1445$ rpm.
 
 $$
 \omega=\frac{2\pi N}{60}
@@ -162,7 +153,7 @@ $$
 =\boxed{151.320\;\mathrm{rad/s}}.
 $$
 
-The mean axial speed through the rotor annulus is:
+The annular mean axial velocity is:
 
 $$
 c_x=\frac{Q}{A}
@@ -170,7 +161,7 @@ c_x=\frac{Q}{A}
 =\boxed{15.222\;\mathrm{m/s}}.
 $$
 
-**Assumption 6:** Steady, incompressible flow with uniform mean axial velocity across the rotor annulus; the mean axial speed is assumed unchanged between rotor inlet and outlet ($c_{x1}=c_{x2}=c_x$). This is a one-dimensional simplification, not a measured profile.
+**Assumption 6:** Steady, incompressible flow with uniform axial velocity, $c_{x1}=c_{x2}=c_x$.
 
 ### 6.1.- Flow coefficient
 
@@ -198,15 +189,13 @@ $$
 
 ### 6.4.- Reynolds number
 
-The Reynolds number here is defined using the rotor diameter and the annular mean axial speed:
+The rotor diameter and annular axial velocity define the reference Reynolds number:
 
 $$
 Re_D=\frac{\rho c_xD}{\mu}
 =\frac{1.20(15.222)(0.494)}{1.81\times10^{-5}}
 =\boxed{4.99\times10^5}.
 $$
-
-The Reynolds number based on the **blade chord and inlet relative speed** is calculated separately in Section 9.
 
 ### 6.5.- Specific speed and specific diameter
 
@@ -231,7 +220,7 @@ $$
 
 ### 6.6.- Position in the Cordier diagram
 
-Figure 3 is the **Dixon-and-Hall-style Cordier diagram**. The horizontal axis is the logarithmic specific diameter $D_s$ and the vertical axis is the logarithmic specific speed $\Omega_s$.
+The calculated operating point is located on the Dixon and Hall Cordier diagram:
 
 $$
 \boxed{(D_s,\Omega_s)_{1445\,rpm}=(0.9127,\,8.842)}.
@@ -243,7 +232,7 @@ $$
 
 ## 7.- Geometry of the axial fan components
 
-The commercial reference and the proposed theoretical fan comprise the following principal components. The existing assembly provides the dimensional envelope. The blade chord, profile and stagger are determined by the design procedure in Sections 9 and 10; they are not measurements of the commercial blades.
+The commercial assembly defines the dimensional envelope. The theoretical blade geometry is calculated in Sections 9 and 10.
 
 | Component | Description / function | Geometry or design specification |
 |:--|:--|:--|
@@ -258,7 +247,7 @@ The commercial reference and the proposed theoretical fan comprise the following
 
 ## 8.- Materials and characteristics. Justification
 
-The proposed materials are selected considering mass, mechanical function, corrosion protection and manufacturability. These are design proposals, not verified material certificates of the commercial fan.
+Materials are proposed according to mechanical function, mass, corrosion resistance and manufacturability:
 
 | Component | Proposed material | Manufacturing and functional justification |
 |:--|:--|:--|
@@ -270,15 +259,15 @@ The proposed materials are selected considering mass, mechanical function, corro
 | Protective elements (if present) | Galvanized S235JR steel | Provides a manufacturable protective barrier against contact and foreign objects. |
 | Motor casing | Aluminium | Proposed for low mass and heat dissipation; the actual motor specification governs the final selection. |
 
-The exact alloy grades, blade-root strength, fatigue resistance, rotor balancing and suitability of the proposed materials for the intended service temperature remain to be verified. No fire-resistance certification is claimed for the theoretical rotor.
+Alloy grades, fatigue strength, balancing and service-temperature suitability remain to be verified; no fire-resistance certification is claimed.
 
 ## 9.- Mean-line analysis and preliminary blade design
 
-The preliminary D2 model is steady and two-dimensional, using the arithmetic mean radius. This Release 1 calculation is retained as the baseline for comparison with the radial and airfoil design developed in Section 10 (Release 2). Its chord and stagger are not the final radial blade dimensions.
+D2 establishes the preliminary two-dimensional design at the arithmetic mean radius (Release 1). Section 10 updates these results.
 
-**Assumption 7:** The inlet has no pre-swirl: $c_{\theta1}=0$. This is a boundary-condition assumption; the absence of upstream guide vanes does not by itself prove that the real inflow has zero swirl.
+**Assumption 7:** No inlet pre-swirl, $c_{\theta1}=0$.
 
-**Assumption 8:** The Euler energy-transfer equation is applied to the provisional rotor pressure rise without losses in the velocity-triangle calculation. This **does not imply a real overall fan efficiency of 100%**.
+**Assumption 8:** Losses are neglected in the preliminary Euler velocity triangles, not in the real fan efficiency.
 
 ### 9.1.- Velocity triangles at the mean radius
 
@@ -291,7 +280,7 @@ $$
 c_{x1}=c_{x2}=c_x=15.222\;\mathrm{m/s},\qquad c_{\theta1}=0.
 $$
 
-For the idealized rotor:
+Euler's equation gives:
 
 $$
 \Delta p_{0,est}=\rho U_m(c_{\theta2}-c_{\theta1}),
@@ -302,7 +291,7 @@ c_{\theta2}=\frac{102.966}{1.20(23.625)}
 =\boxed{3.632\;\mathrm{m/s}}.
 $$
 
-The inlet and outlet relative speeds are:
+The relative velocities are:
 
 $$
 w_1=\sqrt{c_x^2+U_m^2}
@@ -314,7 +303,7 @@ w_2=\sqrt{c_x^2+(U_m-c_{\theta2})^2}
 =\boxed{25.128\;\mathrm{m/s}}.
 $$
 
-Using positive relative-flow angles measured from the axial direction toward the direction opposing blade motion:
+Relative flow angles are measured from the axial direction towards the direction opposing blade motion:
 
 $$
 \beta_1=\arctan\left(\frac{U_m}{c_x}\right)
@@ -338,10 +327,9 @@ $$
 | Relative velocity magnitude $w$ (m/s) | 28.104 | 25.128 |
 | Relative flow angle $\beta$ (deg) | 57.206 | 52.716 |
 
-
 ### 9.2.- Blade count, pitch and diffusion criterion
 
-The number of blades is fixed at $Z=6$. At the arithmetic mean radius:
+For six blades, the pitch at the arithmetic mean radius is:
 
 $$
 s=\frac{2\pi r_m}{Z}
@@ -349,14 +337,14 @@ s=\frac{2\pi r_m}{Z}
 =\boxed{0.163494\;\mathrm{m}=163.49\;\mathrm{mm}}.
 $$
 
-**Assumption 9:** For preliminary dimensioning, the allowable Lieblein diffusion factor is taken as $DF_{max}=0.45$. The D2 example also discusses values around 0.5. The selected design is checked against this conservative 0.45 limit.
+**Assumption 9:** The preliminary Lieblein diffusion factor limit is $DF_{max}=0.45$.
 
 $$
 DF=1-\frac{w_2}{w_1}
 +\frac{c_{\theta2}-c_{\theta1}}{2w_1}\frac{s}{l}.
 $$
 
-Setting $DF=DF_{max}$ and solving for the maximum pitch-to-chord ratio gives:
+The minimum chord is obtained by imposing the diffusion limit:
 
 $$
 \left(\frac{s}{l}\right)_{max}
@@ -371,15 +359,13 @@ l_{min,DF}=\frac{s}{(s/l)_{max}}
 =\boxed{30.70\;\mathrm{mm}}.
 $$
 
-This lower bound prevents excessive diffusion in the simplified mean-radius model; it is **not** the final chord selection.
-
 ### 9.3.- Chord selection for the target lift coefficient
 
-**Assumption 10:** A preliminary two-dimensional section drag coefficient $C_D=0.02$ is adopted. Its validity for the actual airfoil at the operating Reynolds number remains to be established.
+**Assumption 10:** The initial section drag coefficient is $C_D=0.02$.
 
-**Design requirement:**  $C_L\approx0.75$ to remain below its preferred approximate upper range of 0.8–0.9.
+**Design requirement:** $C_L\approx0.75$, below the preferred upper range of 0.8–0.9.
 
-The mean-line cascade relation from Dixon and Hall, Equation (3.26a), is:
+Using Dixon and Hall, Equation (3.26a):
 
 $$
 C_L=2\frac{s}{l}\cos\beta_m
@@ -387,7 +373,7 @@ C_L=2\frac{s}{l}\cos\beta_m
 -C_D\tan\beta_m.
 $$
 
-The previously considered chord of $l=47$ mm would give:
+For the initial 47 mm chord:
 
 $$
 \left(\frac{s}{l}\right)_{47mm}
@@ -395,7 +381,7 @@ $$
 \qquad \boxed{C_{L,47mm}=0.921}.
 $$
 
-Solving the lift equation for $C_{L,target}=0.75$:
+For the target $C_L=0.75$:
 
 $$
 l=\frac{2s\cos\beta_m(\tan\beta_1-\tan\beta_2)}
@@ -403,7 +389,7 @@ l=\frac{2s\cos\beta_m(\tan\beta_1-\tan\beta_2)}
 =\boxed{57.35\;\mathrm{mm}}.
 $$
 
-A rounded **preliminary design chord $l=57.5$ mm** is adopted. This is a proposed dimension for subsequent CAD work, **not** a measured chord or a CFD-validated result.
+A preliminary chord of 57.5 mm is selected:
 
 $$
 \frac{s}{l}=\frac{163.494}{57.5}=\boxed{2.843},
@@ -416,7 +402,7 @@ $$
 \boxed{DF=0.290}.
 $$
 
-The corresponding blade-section Reynolds number based on the inlet relative velocity is:
+The chord-based inlet Reynolds number is:
 
 $$
 Re_l=\frac{\rho w_1l}{\mu}
@@ -434,13 +420,11 @@ $$
 | Required $C_L$ | **0.748** |
 | Diffusion factor $DF$ | **0.290** |
 
-The rounded chord satisfies the selected mean-radius $C_L$ target and the diffusion-factor criterion within the adopted theoretical assumptions.
+The selected chord satisfies the preliminary lift and diffusion criteria.
 
 ### 9.4.- Preliminary blade orientation and aerodynamic limitations
 
-The calculated **flow angles** are $\beta_1=57.206^\circ$ and $\beta_2=52.716^\circ$. They are derived from the idealized velocity triangles and do **not** define a unique airfoil shape.
-
-**Assumption 11:** A stagger of $\xi=53^\circ$ was considered for the preliminary design, in analogy with the C3 cascade classroom example. This value is superseded by the radial stagger distribution in Section 10 for the proposed rotor. The corresponding *chord-referenced* incoming angle is:
+**Assumption 11:** A preliminary stagger of $\xi=53^\circ$ is adopted from the C3 example. The inlet incidence is:
 
 $$
 \alpha_{chord}=\beta_1-\xi
@@ -448,15 +432,15 @@ $$
 =\boxed{4.206^\circ}.
 $$
 
-The preliminary chord of 57.5 mm and the target diffusion factor of approximately 0.29 provide the starting point for the subsequent radial design. The value of $DF=0.29$ is retained in D3, but the chord, solidity and flow angles are allowed to vary along the span. The preliminary incidence above is based on the inlet relative flow angle; the isolated-airfoil angle of attack used in D4 is instead referenced to the mean relative flow angle.
+D3 retains $DF=0.29$ and recalculates the spanwise chord and flow angles. D4 uses the mean relative flow angle rather than the inlet angle to determine the isolated-airfoil incidence.
 
 ## 10.- Radial analysis, mean-line corrections, blade and rotor design.
 
-The inverse radial equilibrium problem establishes the required spanwise distribution of velocities, blade chords and aerodynamic loading. The direct problem checks the numerical consistency of the resulting velocity field. The individual blade sections are then generated and evaluated with NeuralFoil, and their operating points are corrected to account for the local drag coefficients. All results in this section correspond to the nominal low-speed design point of 1445 rpm.
+The Release 2 design combines inverse/direct radial equilibrium (D3), airfoil analysis (D4), mean-line corrections and performance estimation at 1445 rpm.
 
 ### 10.1.- Radial equilibrium design (D3 — inverse problem)
 
-The inverse problem uses the `D3_RadialEquilibriumDesign.ipynb` notebook in the course resources. Instead of assuming a uniform axial velocity over the entire blade span, the radial equilibrium equation is solved for a prescribed outlet swirl distribution. The inlet pre-swirl is taken as zero and the local axial component is assumed unchanged through the rotor in this simplified model.
+The inverse radial solution follows `D3_RadialEquilibriumDesign.ipynb`, assuming zero inlet pre-swirl and $c_{x1}(r)=c_{x2}(r)$.
 
 | Input parameter | Symbol | Adopted value |
 |:--|:--:|--:|
@@ -475,7 +459,7 @@ The inverse problem uses the `D3_RadialEquilibriumDesign.ipynb` notebook in the 
 | Radial integration points | $m$ | 601 |
 | Output sections | $n$ | 10 |
 
-A mixed-vortex distribution is selected to allow the swirl and energy transfer to vary radially. The choice is a design assumption rather than a measured swirl law or a demonstrated optimum among vortex distributions. Following the course implementation:
+A mixed-vortex law is adopted with a prescribed tip-to-hub swirl difference $\delta c_\theta=1$ m/s:
 
 $$
 c_\theta(r)=A_v(r-r_{m,RMS})+\frac{B_v}{r},
@@ -486,24 +470,24 @@ B_v=\frac{\Delta p_{0,target}}{\rho\omega},\qquad
 A_v=\frac{\delta c_\theta}{r_t-r_h}+\frac{B_v}{r_t r_h}.
 $$
 
-The prescribed difference between the tip and hub tangential velocities is $\delta c_\theta=1$ m/s. The resulting coefficients are $A_v=40.6855$ s⁻¹ and $B_v=0.5670$ m²/s. The subscript $v$ distinguishes the vortex coefficient from the annular area $A$ in Section 1.
+The coefficients are $A_v=40.6855$ s⁻¹ and $B_v=0.5670$ m²/s.
 
-The radial equilibrium relation implemented in the notebook is:
+Radial equilibrium and continuity give:
 
 $$
 c_x(r)=\sqrt{k+f(r)},\qquad
 f(r)=2\int_{r_h}^{r}\left(\omega-\frac{c_\theta}{r'}\right)\frac{d(r'c_\theta)}{dr'}\,dr'.
 $$
 
-The first approximation of the integration constant is $k=148.2762$ m²/s², obtained using the mean axial velocity at the RMS radius. This gives approximately 2.750 m³/s. The refined calculation uses `scipy.optimize.brentq` to solve the continuity equation:
+The integration constant is refined using `brentq` and the imposed airflow:
 
 $$
 Q=2\pi\int_{r_h}^{r_t}r c_x(r)\,dr.
 $$
 
-The refined value is $k=142.215541$ m²/s², which reproduces the imposed flow rate of 9,770 m³/h.
+The initial estimate $k=148.2762$ m²/s² gives $Q\approx2.750$ m³/s. The refined value $k=142.215541$ m²/s² reproduces 9,770 m³/h.
 
-At each section, the relative velocity triangles are obtained from:
+Local relative flow angles:
 
 $$
 \beta_1=\arctan\left(\frac{\omega r}{c_x}\right),\quad
@@ -511,14 +495,14 @@ $$
 \tan\beta_m=\frac{\tan\beta_1+\tan\beta_2}{2}.
 $$
 
-The local solidity and chord are calculated from the selected diffusion factor, using the same cascade relation as in D2:
+Solidity and chord for the selected diffusion factor:
 
 $$
 \sigma=\frac{\cos\beta_1(\tan\beta_1-\tan\beta_2)}{2DF-2(1-\cos\beta_1/\cos\beta_2)},\qquad
 l=\sigma\frac{2\pi r}{Z}.
 $$
 
-The required lift coefficient and local Reynolds number are then calculated:
+Required lift and section Reynolds number:
 
 $$
 C_{L,0}=\frac{2}{\sigma}\cos\beta_m(\tan\beta_1-\tan\beta_2)-C_{D,0}\tan\beta_m,
@@ -528,7 +512,7 @@ $$
 W_m=\frac{c_x}{\cos\beta_m},\qquad Re_l=\frac{W_m l}{\nu}.
 $$
 
-The ten radial stations are equally spaced from hub to tip. The following tables contain the refined D3 results.
+**Results:** ten equally spaced radial stations.
 
 | Station | Radius (mm) | $c_x$ (m/s) | $c_\theta$ (m/s) | $W_m$ (m/s) | $\beta_1$ (°) | $\beta_2$ (°) | $\beta_m$ (°) |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
@@ -556,12 +540,11 @@ The ten radial stations are equally spaced from hub to tip. The following tables
 | S09 | 69 | 0.291985 | 0.774913 | 171207 |
 | S10 | 81 | 0.313275 | 0.757859 | 217347 |
 
-The chord decreases from 59 mm at the hub to a minimum of 32 mm at S03–S04 and then increases to 81 mm at the tip. This distribution follows from the chosen swirl law and diffusion criterion. The required lift coefficients range from 0.6314 to 0.8370, below the adopted upper screening value of 1. The local Reynolds numbers range from 40,957 to 217,347; the low Reynolds numbers near the inner span make drag prediction particularly important.
-
+The chord varies between 32 and 81 mm, $C_{L,0}$ between 0.6314 and 0.8370, and $Re_l$ between 40,957 and 217,347.
 
 ### 10.2.- Direct radial equilibrium analysis (D3 — verification)
 
-The `D3_RadialEquilibriumAnalysis.ipynb` notebook is used to solve the direct problem. The ten relative outlet flow angles $\beta_2(r)$ from the inverse calculation are imposed and interpolated by a cubic spline onto 600 integration points. The resulting axial velocity is obtained from the first-order equation:
+The direct solution (`D3_RadialEquilibriumAnalysis.ipynb`) uses the inverse outlet angles $\beta_2(r)$, interpolated by cubic spline over 600 points:
 
 $$
 \frac{dc_x}{dr}+f_1(r)c_x=f_2(r),
@@ -572,7 +555,7 @@ f_1(r)=\frac{\tan\beta_2}{r(1+\tan^2\beta_2)}\frac{d(r\tan\beta_2)}{dr},\qquad
 f_2(r)=\frac{2\omega\tan\beta_2}{1+\tan^2\beta_2}.
 $$
 
-The ideal pressure rise is calculated using Euler's equation.
+The ideal pressure is obtained from Euler's equation. The numerical comparison is:
 
 | Verification quantity | Result |
 |:--|--:|
@@ -585,31 +568,41 @@ The ideal pressure rise is calculated using Euler's equation.
 | Absolute difference (Pa) | 0.012238 |
 | Relative difference (%) | 0.0109 |
 
-The maximum absolute differences between the exported inverse and direct velocity distributions are 0.000637 m/s for $c_x$ and 0.000440 m/s for $c_\theta$. The two calculations therefore show close numerical agreement at the nominal operating point. The direct problem does not account for the same profile losses as the inverse problem; ideal pressure must be compared with ideal pressure. This verification is not independent physical validation because the two models share assumptions and the flow rate is imposed.
+Maximum velocity differences are 0.000637 m/s ($c_x$) and 0.000440 m/s ($c_\theta$). The inverse and direct ideal-pressure predictions differ by 0.0109%, confirming numerical consistency, not physical validation.
 
 ### 10.3.- Blade and rotor design (D4)
 
 #### 10.3.1.- Airfoil geometry and correction of the generation code
 
-The ten sections obtained in D3 are exported to `D3_blade_sections.csv` and used to generate the profiles according to the D4 notebook and its auxiliary `utils.py` functions. Instead of reducing the blade to the five sections used in the classroom example, all ten stations are retained to capture the non-monotonic chord distribution.
+The ten D3 stations define circular-camber airfoils with a constant relative thickness $t/c=0.10$, using the D4 geometry functions.
 
-A constant relative thickness $t/c=0.10$ is adopted as a preliminary geometric choice. The profiles are generated with a circular camber line and the thickness polynomial provided in the course resources.
-
-For normalized chord position $x\in[0,1]$, the maximum normalized camber $h_c$ and the circular-arc radius $R$ are:
+For normalized chord position $x\in[0,1]$:
 
 $$
 h_c=\frac{C_{L,0}}{8\pi},\qquad R=\frac{0.25+h_c^2}{2h_c},\qquad y_c=\sqrt{R^2-(x-0.5)^2}+h_c-R.
 $$
 
-Each surface is discretized with 101 chordwise points, and the common leading-edge point is stored once. The result is 201 normalized $(X,Y,Z)$ coordinates per section (with $Z=0$), or 2,010 points for the blade. Regeneration of the profiles from the corrected functions reproduces the exported coordinate files to numerical precision.
+The derivative in `utils.py` is corrected to apply the thickness in the proper normal direction:
 
-The S06 section was selected as the representative isolated airfoil because it lies at 55.56% of the blade span and was already used in the group's earlier isolated-airfoil CFD work. It has a radius of 166.222 mm, chord of 41 mm, original target $C_L=0.826353$, Reynolds number of 76,227 and maximum camber of 3.29% of chord (approximately 1.35 mm). The corrected S06 coordinates agree with the previously used geometry to within 0.000577 mm per coordinate after scaling to 41 mm. The small residual difference results from using the full D3 lift coefficient instead of the earlier rounded value of 0.826. The earlier isolated-airfoil geometry is therefore retained as a useful reference, but its boundary conditions are not automatically identical to those of the final operating point.
+$$
+\frac{dy_c}{dx}=-\frac{x-0.5}{\sqrt{R^2-(x-0.5)^2}}.
+$$
+
+The ten exported profiles contain 201 normalized points each (2,010 in total) and are reproduced to numerical precision with the corrected code.
+
+S06 is selected for the isolated-airfoil CFD reference (55.56% of span). Its radius is 166.222 mm, chord 41 mm, $C_{L,0}=0.826353$, $Re_l=76227$ and maximum camber 3.29% (1.35 mm). The corrected geometry differs from the earlier CFD profile by at most 0.000577 mm per coordinate, due to the lift-coefficient rounding. CFD boundary conditions still require consistency checks.
 
 #### 10.3.2.- Preliminary aerodynamic analysis with NeuralFoil
 
-NeuralFoil (version 0.3.3, `large` model) is used to predict the isolated two-dimensional airfoil coefficients at the Reynolds number of each section. The angle of attack is first obtained from the course function by interpolating the lift polar. For S06, the resulting angle is 4.347519°, giving a directly evaluated $C_L=0.828651$, $C_D=0.024956$ and a relative lift-target deviation of approximately 0.278%.
+NeuralFoil 0.3.3 (`large` model) predicts the 2D section coefficients. For S06, the original interpolation gives $\alpha=4.347519^\circ$, $C_L=0.828651$ and $C_D=0.024956$ (lift-target error: 0.278%).
 
-To improve numerical accuracy for the ten sections, the angle of attack is swept from −5° to 15° in 0.25° increments. A rising crossing of the target lift coefficient is identified and refined using `brentq`. This avoids relying on interpolation of a potentially non-monotonic lift polar. All ten sections reproduce their target lift to the displayed precision. Their preliminary drag coefficients range from 0.009843 (S10) to 0.046695 (S03), which demonstrates the limitations of the initial uniform $C_D=0.02$ assumption.
+The ten design angles are refined with `brentq` on the rising lift curve ($-5^\circ$ to $15^\circ$, step $0.25^\circ$):
+
+$$
+C_L(\alpha)-C_{L,0}=0,\qquad \xi=\beta_m-\alpha.
+$$
+
+All sections match the lift target to the displayed precision.
 
 | Station | $C_{L,0}$ | Preliminary $C_D$ | $C_L/C_D$ | Preliminary attack (°) | Preliminary stagger (°) |
 | :-- | --: | --: | --: | --: | --: |
@@ -626,27 +619,27 @@ To improve numerical accuracy for the ten sections, the angle of attack is swept
 
 #### 10.3.3.- Coupled lift and drag correction
 
-Drag contributes both to the estimated pressure losses and to the lift required by the cascade relation. Replacing the initial drag coefficient by the preliminary NeuralFoil value at fixed solidity and velocity triangles produces:
+The lift requirement is corrected using the local drag coefficient while keeping the D3 solidity and velocity triangles fixed:
 
 $$
 C_{L,new}=C_{L,0}-(C_{D,new}-0.02)\tan\beta_m.
 $$
 
-The largest relative change from this first correction is −4.146% at S03, and the change at S06 is −1.019%. Rather than regenerate the airfoil coordinates, the group retains the existing geometry and adjusts the angle of attack. This is a fixed-geometry correction, not a complete redesign of the vortex distribution or blade chord.
+The first correction gives a maximum lift variation of −4.146% (S03) and −1.019% at S06. The profile geometry is retained.
 
-As both lift and drag vary with angle of attack, the final angle $\alpha_d$ is obtained by solving the coupled residual equation:
+The final incidence is calculated from the coupled lift–drag equation:
 
 $$
 F(\alpha)=C_L(\alpha)-C_{L,0}+[C_D(\alpha)-0.02]\tan\beta_m=0.
 $$
 
-The numerical search uses `brentq` in a ±1° interval around the preceding angle. The final geometric stagger is defined with respect to the axial direction, using the positive-angle convention of D3:
+The residual is solved with `brentq` within ±1° of the preliminary angle. The stagger is:
 
 $$
 \xi=\beta_m-\alpha_d.
 $$
 
-The ten final operating points are shown below. The coordinates retain the camber derived from the original D3 lift target; $C_{L,final}$ is the operating coefficient after the coupled correction, not a new camber input.
+**Results:** the original camber is retained; the final lift coefficient describes the corrected operating point.
 
 | Station | Radius (mm) | Chord (mm) | $C_{L,final}$ | $C_{D,final}$ | $C_L/C_D$ | $α_d$ (°) | $ξ$ (°) |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
@@ -661,13 +654,18 @@ The ten final operating points are shown below. The coordinates retain the cambe
 | S09 | 226.806 | 69 | 0.789660 | 0.011550 | 68.366 | 3.548740 | 56.640844 |
 | S10 | 247.000 | 81 | 0.775410 | 0.009908 | 78.264 | 3.497332 | 56.601571 |
 
-All ten coupled calculations converge, with a maximum absolute residual of $2.82\times10^{-10}$. The largest correction to the preliminary angle of attack is 0.173686° (S03). The final S06 angle is 4.277118°, compared with 4.3456° in the previous isolated-airfoil setup; the difference is 0.0685°. A change in the flow angle or incidence in CFD must be documented rather than assumed to have no effect.
+All ten sections converge (maximum residual $2.82\times10^{-10}$; maximum angle correction 0.173686°, S03). The final S06 incidence is 4.277118°, 0.0685° below the earlier isolated-airfoil CFD setting.
 
 #### 10.3.4.- Verification of the final operating points
 
-For each profile, a refined polar with 201 angles between −5° and 15° is evaluated. The maximum predicted lift coefficient in this interval is identified, and the local lift slope is calculated at the final angle using a central difference of ±0.1°. A section is accepted in this numerical screening if the local lift slope is positive, the final lift is below the predicted maximum, the angle margin is positive, the maximum does not occur at an interval boundary, the relative lift mismatch is below 0.001% and the absolute coupled residual is below $10^{-7}$. These are additional group verification criteria, not experimental acceptance limits.
+The final operating points are screened using 201 angles from −5° to 15°. The acceptance criteria are positive lift slope and angular margin, $C_{L,final}<C_{L,max}$, an interior polar maximum, lift error below 0.001% and residual below $10^{-7}$. These are numerical screening criteria.
 
-| Station | Final attack (°) | Angle at max. lift (°) | Angular margin (°) | $C_{L,max}$ | $dC_L/dlpha$ (1/°) | Model confidence | Check |
+$$
+\Delta\alpha=\alpha_{C_{L,max}}-\alpha_d,\qquad
+\frac{dC_L}{d\alpha}\approx\frac{C_L(\alpha_d+0.1^\circ)-C_L(\alpha_d-0.1^\circ)}{0.2^\circ}.
+$$
+
+| Station | Final attack (°) | Angle at max. lift (°) | Angular margin (°) | $C_{L,max}$ | $dC_L/d\alpha$ (1/°) | Model confidence | Check |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
 | S01 | 3.889 | 10.0 | 6.111 | 1.192265 | 0.165030 | 0.9726 | Pass |
 | S02 | 5.205 | 10.0 | 4.795 | 1.219425 | 0.166879 | 0.9673 | Pass |
@@ -680,25 +678,25 @@ For each profile, a refined polar with 201 angles between −5° and 15° is eva
 | S09 | 3.549 | 11.8 | 8.251 | 1.374868 | 0.101861 | 0.9825 | Pass |
 | S10 | 3.497 | 12.2 | 8.703 | 1.385495 | 0.101254 | 0.9834 | Pass |
 
-All ten sections pass the numerical screening. The minimum angular margin is 4.307° at S03 and the maximum is 8.703° at S10. The minimum NeuralFoil confidence indicator is 0.9655 (S03); this indicator is not a statistical guarantee of accuracy. The angular margin is relative to the predicted maximum lift in the sampled interval, not a measured stall margin of the rotating blade. Cascade interactions, surface roughness, tip leakage, hub/endwall effects and three-dimensional separation require further evaluation through CFD and testing.
+All ten sections pass. The minimum angular margin is 4.307° (S03); the minimum model confidence is 0.9655. These isolated-airfoil predictions do not establish the rotor stall margin or experimental accuracy.
 
 #### 10.3.5.- Geometry for the proposed rotor and CAD preparation
 
-The proposed rotor has six identical blades with an angular spacing of 60°. The radial span is 181.75 mm, and the blade is defined by the ten normalized profiles and the final chord and stagger distribution. The root and tip stagger angles are 29.553537° and 56.601571°, respectively, giving a net twist:
+The proposed rotor has six identical blades at 60° spacing, a radial span of 181.75 mm and ten section profiles. The net twist is:
 
 $$
 \Delta\xi=\xi_{tip}-\xi_{hub}=\boxed{27.048034^\circ}.
 $$
 
-The proposed nominal profile thickness is 10% of chord, ranging from 3.2 mm at the shortest sections to 8.1 mm at the tip. The exported profile curves have a finite trailing-edge gap of approximately $0.0021l$ (0.0672–0.1701 mm across the sections). This is a consequence of the thickness polynomial and not an export error. The CAD contours must be closed consistently without unintentionally changing the profile thickness distribution.
+The nominal thickness is 10% of chord (3.2–8.1 mm). The finite trailing-edge gap is $0.0021l$ (0.0672–0.1701 mm); the CAD contours must preserve this thickness when closed.
 
-The next geometrical operation is to scale each normalized profile to its chord, align it with a selected stacking reference, rotate it using the corresponding stagger and place it at the specified radial station. A loft through the sections will define the blade surface and solid; a circular pattern will then establish the six-blade rotor. The axial and tangential coordinate conventions, stacking reference, blade-root connection and radial clearance must be established during CAD preparation. The 514 mm outlet diameter cannot be assumed to be the casing diameter at the rotor plane; the actual tip clearance must be determined at that plane. The existing CAD dimensions in Section 1 describe the commercial reference, not a finished CAD model of the newly designed blades.
+CAD preparation requires scaled, rotated and radially positioned sections, a blade loft and a six-blade circular pattern. The stacking reference, axis convention, root connection and actual rotor-plane tip clearance remain to be defined.
 
-At the current stage the aerodynamic section definitions are available, but the complete three-dimensional theoretical rotor has not yet been constructed or mechanically verified. The materials proposed in Section 8 remain subject to structural and manufacturing checks.
+The 3D rotor and its mechanical verification are pending.
 
 ### 10.4.- Mean-line corrections (D2 updated with D3 and D4)
 
-The original mean-line analysis assumed a uniform axial velocity and provided a preliminary 57.5 mm chord at the arithmetic mean radius. The refined radial design does not retain those uniform-flow assumptions. For comparison with the original D2 analysis, the D3 and final D4 results are interpolated linearly at the arithmetic mean and RMS radii. The latter is the reference radius used to define the swirl law in D3.
+D3 and D4 results are linearly interpolated at the arithmetic mean and RMS radii to update the D2 reference values:
 
 | Quantity | Arithmetic mean radius | RMS radius |
 | :-- | --: | --: |
@@ -715,13 +713,13 @@ The original mean-line analysis assumed a uniform axial velocity and provided a 
 | Final attack angle (°) | 4.603147 | 3.956819 |
 | Final stagger angle (°) | 54.003513 | 55.753127 |
 
-At the arithmetic mean radius the interpolated chord decreases from 57.5 mm in the initial D2 design to 38.0 mm, while the mean relative angle increases from 55.086° to 58.607°. The resulting stagger is 54.004°, rather than the provisional 53° used in Section 9. These differences follow from the revised radial velocity distribution and the maintained diffusion-factor criterion. At the RMS radius, the drag coefficient of 0.020357 is close to the initial assumption of 0.02, despite the substantial variation along the span.
+At the arithmetic mean radius, the chord changes from 57.5 to 38.0 mm, the mean flow angle from 55.086° to 58.607° and the stagger from 53° to 54.004°.
 
-This correction is an interpolation of the final radial design, not an independent repetition of the initial uniform-flow D2 model. It supersedes the preliminary mean-line chord and orientation for subsequent rotor modelling, while preserving Section 9 as the record of the earlier design iteration.
+These interpolated results supersede the preliminary D2 geometry; they are not an independent D2 solution.
 
 ### 10.5.- Overall expected performance (D3 and D4)
 
-The ideal local total-pressure rise and the profile-loss model adopted in D3 are:
+The Euler pressure and profile losses follow the D3 model:
 
 $$
 \Delta p_{0,E}=\rho\omega r c_\theta,\qquad
@@ -732,7 +730,13 @@ $$
 \Delta p_{0,net}=\Delta p_{0,E}-\Delta p_{0,loss}.
 $$
 
-The updated drag coefficients are applied at fixed D3 velocity triangles and solidity. The pressure loss at each station is scaled by the ratio $C_{D,final}/0.02$. For the global calculation, the original ideal pressure and original loss distributions are reconstructed with cubic splines over 601 radial points, and the new drag coefficients are interpolated linearly. The same area-weighted average as in the course notebook is used:
+The losses are updated at fixed D3 flow and solidity. The ideal pressure and baseline losses use cubic splines; the updated drag uses linear interpolation over 601 radial points.
+
+$$
+\Delta p_{0,loss,final}=\Delta p_{0,loss,old}\frac{C_{D,final}}{0.02}.
+$$
+
+Global results use the area-weighted average:
 
 $$
 \langle g\rangle_A=\frac{2}{r_t^2-r_h^2}\int_{r_h}^{r_t}rg(r)\,dr,
@@ -740,7 +744,7 @@ $$
 \eta_A=\frac{\langle\Delta p_{0,net}\rangle_A}{\langle\Delta p_{0,E}\rangle_A}.
 $$
 
-The final local pressures and the corresponding pressure ratios are:
+**Local results:**
 
 | Station | Ideal pressure (Pa) | Original loss (Pa) | Final loss (Pa) | Final net pressure (Pa) | Local pressure ratio (%) |
 | :-- | --: | --: | --: | --: | --: |
@@ -755,7 +759,7 @@ The final local pressures and the corresponding pressure ratios are:
 | S09 | 180.310 | 9.665 | 5.582 | 174.728 | 96.904 |
 | S10 | 224.047 | 12.207 | 6.047 | 218.000 | 97.301 |
 
-The updated losses are larger near the inner span and smaller near the outer span than in the initial D3 calculation. Because the outer sections represent a larger annular area, the overall area-weighted loss decreases despite the increased drag at several inner stations.
+The reduced losses in the outer span outweigh the increased inner-span losses in the area average.
 
 | Global quantity at 1445 rpm | D3 baseline | D4 preliminary drag update | D4 coupled correction |
 |:--|--:|--:|--:|
@@ -767,44 +771,15 @@ The updated losses are larger near the inner span and smaller near the outer spa
 | Area-based aerodynamic pressure ratio (%) | 94.8097 | 95.3138 | 95.2660 |
 | Net pressure deviation from provisional target (%) | +3.2769 | +3.8261 | +3.7740 |
 
-The final model gives a reduction in the estimated area-weighted profile losses of 8.79% and an increase in the area-based pressure ratio of approximately 0.456 percentage points relative to the original D3 calculation. The net pressure estimate is 3.774% above the provisional pressure target. No explicit project acceptance tolerance for this pressure difference has been established; the result is retained as the current design estimate for CFD comparison.
+The final losses decrease by 8.79%, and the pressure ratio increases by 0.456 percentage points. The net pressure is 3.774% above the provisional target; no acceptance tolerance has been established.
 
-For an indicative power scale only, multiplying the imposed volumetric flow by the area-averaged net pressure gives:
+Indicative aerodynamic power (area-average approximation):
 
 $$
 P_{A,est}=Q\langle\Delta p_{0,net}\rangle_A\approx\boxed{289.98\ \mathrm{W}}.
 $$
 
-Since the axial velocity is non-uniform, this product is not the exact flow-weighted aerodynamic power. The corresponding physical pressure-work integral would use $2\pi\int r c_x\Delta p_0\,dr$. The area-based ratio of 95.266% is therefore a simplified aerodynamic pressure ratio, not a shaft-based, electrical or measured overall fan efficiency. It omits leakage, three-dimensional secondary flows, mechanical losses and motor losses. The provisional target of 102.966 Pa is based on jet dynamic pressure, not on a measured rotor total-pressure rise.
-
-### 10.6.- Design status and traceability
-
-The nominal aerodynamic design is numerically consolidated. The inverse/direct radial calculations agree closely, the corrected profile coordinates are reproducible, and all ten final NeuralFoil operating points satisfy the group's numerical screening criteria. The results can now be used to prepare the three-dimensional geometry and define the nominal CFD conditions.
-
-The calculations were performed using the course D3/D4 notebooks and the group's corrected profile-generation functions in Python/Google Colab. The principal files are:
-
-| File or dataset | Purpose |
-|:--|:--|
-| `D3_RadialEquilibriumDesign.csv` | Refined inverse radial solution |
-| `D3_RadialEquilibriumAnalysis.csv` | Direct radial solution and consistency check |
-| `D3_blade_sections.csv` | Input to the airfoil design |
-| `NACA65_perfiles/` | Ten corrected normalized profile coordinate files |
-| `utils.py` | Corrected geometry generation and course auxiliary functions |
-| `D4_blade_design_initial.csv` | Preliminary isolated-airfoil operating points |
-| `D4_CL_correction.csv` | First sensitivity calculation for the lift target |
-| `D4_OUR_FAN_BLADE_DESIGN.csv` | Master table of the coupled aerodynamic design |
-| `D4_validation_final.csv` | Final numerical screening of all ten sections |
-| `D4_pressure_final.csv` | Updated local pressure and losses |
-| `D4_mean_line_final.csv` | Interpolated mean-line corrections |
-| `D4_global_results.csv` | Nominal global performance estimates |
-
-These files are collected in `Resultados_D4_Blade_and_Rotor_Design.zip`, together with the other intermediate results. The modified D4 notebook should be retained separately to allow full reproduction of the calculations.
-
-The remaining design tasks are the final chord-rounding consistency check, construction of the three-dimensional blade and rotor, definition of the hub and casing interfaces and tip clearance, and mechanical/manufacturing verification. Off-design performance and the high-speed condition at 2915 rpm have not been evaluated in this nominal D4 calculation. CFD and experimental data must use consistent geometry, operating conditions and pressure definitions; the commercial reference fan, earlier preliminary cascade case and newly designed theoretical rotor are not interchangeable.
-
-**Course references for Design:** UPC, *Advanced Fluid Dynamic Design — Axial Fan*, P1 quality criteria; D1 *Fundamentals and dimensional analysis*; D2 *Mean-line analysis and 2D cascade*; D3 *Radial equilibrium equation* and its inverse/direct resource notebooks (adapted from Lewis, *Turbomachines Performance Analysis*, Chapter 5); D4 *Blade and rotor design* and `resources/utils.py`. The course materials are available in the [UPC course repository](https://github.com/UPC-Fluid-Mechanics/AdvancedFluidDynamicDesign-AxialFan). The numerical tables in Section 10 are the group's own exported D3/D4 results.
-
-
+The exact pressure-work integral is $2\pi\int r c_x\Delta p_0\,dr$. The area-based ratio of 95.266% is not measured fan efficiency; leakage, 3D flow and mechanical/electrical losses are excluded.
 
 ## 11.- Computational fluid dynamics (CFD)
 
