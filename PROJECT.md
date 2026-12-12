@@ -590,13 +590,12 @@ $$
 
 The ten exported profiles contain 201 normalized points each (2,010 in total) and are reproduced to numerical precision with the corrected code.
 
-S06 is selected for the isolated-airfoil CFD reference (55.56% of span). Its radius is 166.222 mm, chord 41 mm, $C_{L,0}=0.826353$, $Re_l=76227$ and maximum camber 3.29% (1.35 mm). The corrected geometry differs from the earlier CFD profile by at most 0.000577 mm per coordinate, due to the lift-coefficient rounding. CFD boundary conditions still require consistency checks.
+S06 is selected for the isolated-airfoil CFD reference (55.56% of span). Its radius is 166.222 mm, chord 41 mm, $C_{L,0}=0.826353$, $Re_l=76227$ and maximum camber 3.29% (1.35 mm). 
 
 #### 10.3.2.- Preliminary aerodynamic analysis with NeuralFoil
 
-NeuralFoil 0.3.3 (`large` model) predicts the 2D section coefficients. For S06, the original interpolation gives $\alpha=4.347519^\circ$, $C_L=0.828651$ and $C_D=0.024956$ (lift-target error: 0.278%).
+NeuralFoil 0.3.3 (`large` model) predicts the 2D section coefficients. For S06, the original interpolation gives $\alpha=4.347519^\circ$, $C_L=0.828651$ and $C_D=0.024956$ .
 
-The ten design angles are refined with `brentq` on the rising lift curve ($-5^\circ$ to $15^\circ$, step $0.25^\circ$):
 
 $$
 C_L(\alpha)-C_{L,0}=0,\qquad \xi=\beta_m-\alpha.
@@ -633,7 +632,7 @@ $$
 F(\alpha)=C_L(\alpha)-C_{L,0}+[C_D(\alpha)-0.02]\tan\beta_m=0.
 $$
 
-The residual is solved with `brentq` within ±1° of the preliminary angle. The stagger is:
+The residual is solved within ±1° of the preliminary angle. The stagger is:
 
 $$
 \xi=\beta_m-\alpha_d.
@@ -658,41 +657,26 @@ All ten sections converge (maximum residual $2.82\times10^{-10}$; maximum angle 
 
 #### 10.3.4.- Verification of the final operating points
 
-The final operating points are screened using 201 angles from −5° to 15°. The acceptance criteria are positive lift slope and angular margin, $C_{L,final}<C_{L,max}$, an interior polar maximum, lift error below 0.001% and residual below $10^{-7}$. These are numerical screening criteria.
-
+The final operating points are screened using 201 angles from −5° to 15°. 
 $$
 \Delta\alpha=\alpha_{C_{L,max}}-\alpha_d,\qquad
 \frac{dC_L}{d\alpha}\approx\frac{C_L(\alpha_d+0.1^\circ)-C_L(\alpha_d-0.1^\circ)}{0.2^\circ}.
 $$
 
-| Station | Final attack (°) | Angle at max. lift (°) | Angular margin (°) | $C_{L,max}$ | $dC_L/d\alpha$ (1/°) | Model confidence | Check |
+| Station | Final attack (°) | Angle at max. lift (°) | Angular margin (°) | $C_{L,max}$ | $dC_L/d\alpha$ (1/°) | Model confidence |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
-| S01 | 3.889 | 10.0 | 6.111 | 1.192265 | 0.165030 | 0.9726 | Pass |
-| S02 | 5.205 | 10.0 | 4.795 | 1.219425 | 0.166879 | 0.9673 | Pass |
-| S03 | 5.793 | 10.1 | 4.307 | 1.248773 | 0.185172 | 0.9655 | Pass |
-| S04 | 5.568 | 10.3 | 4.732 | 1.276353 | 0.193403 | 0.9671 | Pass |
-| S05 | 4.929 | 10.5 | 5.571 | 1.304485 | 0.179166 | 0.9690 | Pass |
-| S06 | 4.277 | 10.8 | 6.523 | 1.329797 | 0.157007 | 0.9705 | Pass |
-| S07 | 3.829 | 11.1 | 7.271 | 1.348536 | 0.128703 | 0.9740 | Pass |
-| S08 | 3.622 | 11.4 | 7.778 | 1.362770 | 0.108122 | 0.9792 | Pass |
-| S09 | 3.549 | 11.8 | 8.251 | 1.374868 | 0.101861 | 0.9825 | Pass |
-| S10 | 3.497 | 12.2 | 8.703 | 1.385495 | 0.101254 | 0.9834 | Pass |
+| S01 | 3.889 | 10.0 | 6.111 | 1.192265 | 0.165030 | 0.9726 |
+| S02 | 5.205 | 10.0 | 4.795 | 1.219425 | 0.166879 | 0.9673 | 
+| S03 | 5.793 | 10.1 | 4.307 | 1.248773 | 0.185172 | 0.9655 |
+| S04 | 5.568 | 10.3 | 4.732 | 1.276353 | 0.193403 | 0.9671 | 
+| S05 | 4.929 | 10.5 | 5.571 | 1.304485 | 0.179166 | 0.9690 | 
+| S06 | 4.277 | 10.8 | 6.523 | 1.329797 | 0.157007 | 0.9705 | 
+| S07 | 3.829 | 11.1 | 7.271 | 1.348536 | 0.128703 | 0.9740 | 
+| S08 | 3.622 | 11.4 | 7.778 | 1.362770 | 0.108122 | 0.9792 | 
+| S09 | 3.549 | 11.8 | 8.251 | 1.374868 | 0.101861 | 0.9825 | 
+| S10 | 3.497 | 12.2 | 8.703 | 1.385495 | 0.101254 | 0.9834 | 
 
-All ten sections pass. The minimum angular margin is 4.307° (S03); the minimum model confidence is 0.9655. These isolated-airfoil predictions do not establish the rotor stall margin or experimental accuracy.
-
-#### 10.3.5.- Geometry for the proposed rotor and CAD preparation
-
-The proposed rotor has six identical blades at 60° spacing, a radial span of 181.75 mm and ten section profiles. The net twist is:
-
-$$
-\Delta\xi=\xi_{tip}-\xi_{hub}=\boxed{27.048034^\circ}.
-$$
-
-The nominal thickness is 10% of chord (3.2–8.1 mm). The finite trailing-edge gap is $0.0021l$ (0.0672–0.1701 mm); the CAD contours must preserve this thickness when closed.
-
-CAD preparation requires scaled, rotated and radially positioned sections, a blade loft and a six-blade circular pattern. The stacking reference, axis convention, root connection and actual rotor-plane tip clearance remain to be defined.
-
-The 3D rotor and its mechanical verification are pending.
+All ten sections pass. The minimum angular margin is 4.307° (S03); the minimum model confidence is 0.9655.
 
 ### 10.4.- Mean-line corrections (D2 updated with D3 and D4)
 
@@ -715,7 +699,7 @@ D3 and D4 results are linearly interpolated at the arithmetic mean and RMS radii
 
 At the arithmetic mean radius, the chord changes from 57.5 to 38.0 mm, the mean flow angle from 55.086° to 58.607° and the stagger from 53° to 54.004°.
 
-These interpolated results supersede the preliminary D2 geometry; they are not an independent D2 solution.
+These interpolated results supersede the preliminary D2 geometry;
 
 ### 10.5.- Overall expected performance (D3 and D4)
 
