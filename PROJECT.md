@@ -766,6 +766,22 @@ $$
 
 The exact pressure-work integral is $2\pi\int r c_x\Delta p_0\,dr$. The area-based ratio of 95.266% is not measured fan efficiency; leakage, 3D flow and mechanical/electrical losses are excluded.
 
+### 10.7.- Reference parameters for CFD validation
+
+The theoretical results obtained in the Design phase are used as reference values for the three CFD configurations: isolated 2D airfoil, 2D cascade and complete 3D axial fan.
+
+The following table identifies the corresponding design parameters and reference sections for each simulation.
+
+| CFD configuration | Design reference | Reference parameters and results |
+|:--|:--|:--|
+| 2D isolated airfoil (C2) | Sections 10.3.3 and 10.3.4 — S06 | Chord = 41 mm; Re = 76,227; angle of attack = 4.277°; CL = 0.817596; CD = 0.025210; CL/CD = 32.431 |
+| 2D cascade (C3) | Sections 10.1, 10.3.3 and 10.5 — S06 | Chord = 41 mm; pitch = 174.068 mm; stagger angle = 54.974°; inlet flow angle = 60.686°; outlet flow angle = 57.685°; diffusion factor = 0.29; total-pressure loss = 5.368 Pa |
+| Complete 3D axial fan (C4) | Sections 10.3.3, 10.3.5 and 10.5 — S01 to S10 | Rotor diameter = 494 mm; hub diameter = 130.5 mm; 6 blades; rotational speed = 1445 rpm; reference airflow = 9770 m³/h; estimated net pressure rise = 106.852 Pa; area-based aerodynamic pressure ratio = 95.266% |
+
+All CFD comparisons must be performed under equivalent geometrical and operating conditions, using consistent pressure and velocity definitions.
+
+The theoretical results constitute numerical reference values and must not be interpreted as experimental validation.
+
 ## 11.- Computational fluid dynamics (CFD)
 
 The CFD work presented in this release corresponds to a **preliminary two-dimensional cascade simulation** based on the methodology developed in the C3 course notebook. Its purpose at this stage is to define and test the CAD preparation, mesh strategy and boundary conditions required for the numerical analysis.
