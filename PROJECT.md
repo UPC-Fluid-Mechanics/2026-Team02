@@ -658,6 +658,7 @@ All ten sections converge (maximum residual $2.82\times10^{-10}$; maximum angle 
 #### 10.3.4.- Verification of the final operating points
 
 The final operating points are screened using 201 angles from −5° to 15°. 
+
 $$
 \Delta\alpha=\alpha_{C_{L,max}}-\alpha_d,\qquad
 \frac{dC_L}{d\alpha}\approx\frac{C_L(\alpha_d+0.1^\circ)-C_L(\alpha_d-0.1^\circ)}{0.2^\circ}.
