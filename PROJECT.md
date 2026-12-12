@@ -593,32 +593,12 @@ The maximum absolute differences between the exported inverse and direct velocit
 
 The ten sections obtained in D3 are exported to `D3_blade_sections.csv` and used to generate the profiles according to the D4 notebook and its auxiliary `utils.py` functions. Instead of reducing the blade to the five sections used in the classroom example, all ten stations are retained to capture the non-monotonic chord distribution.
 
-A constant relative thickness $t/c=0.10$ is adopted as a preliminary geometric choice. The profiles are generated with a circular camber line and the thickness polynomial provided in the course resources. Although the course code labels the profiles NACA65, its thickness coefficients correspond to the classical NACA four-digit polynomial. Thus the generated sections are described here as circular-cambered profiles following the course implementation, not as verified standard NACA 65-series coordinates.
+A constant relative thickness $t/c=0.10$ is adopted as a preliminary geometric choice. The profiles are generated with a circular camber line and the thickness polynomial provided in the course resources.
 
 For normalized chord position $x\in[0,1]$, the maximum normalized camber $h_c$ and the circular-arc radius $R$ are:
 
 $$
 h_c=\frac{C_{L,0}}{8\pi},\qquad R=\frac{0.25+h_c^2}{2h_c},\qquad y_c=\sqrt{R^2-(x-0.5)^2}+h_c-R.
-$$
-
-During verification of the coordinates, an incorrect sign was identified in the derivative of the camber line in the original course code. The analytical derivative is:
-
-$$
-\boxed{\frac{dy_c}{dx}=-\frac{x-0.5}{\sqrt{R^2-(x-0.5)^2}}.}
-$$
-
-The negative sign is required to obtain a positive slope before mid-chord and a negative slope after mid-chord. It was corrected in the group's copy of `utils.py` and in the profile generation notebook. The thickness is applied normal to the camber line using $\theta=\arctan(dy_c/dx)$:
-
-$$
-y_t=\frac{t/c}{0.2}(0.2969\sqrt{x}-0.1260x-0.3516x^2+0.2843x^3-0.1015x^4),
-$$
-
-$$
-(x_u,y_u)=(x-y_t\sin\theta,\,y_c+y_t\cos\theta),
-$$
-
-$$
-(x_l,y_l)=(x+y_t\sin\theta,\,y_c-y_t\cos\theta).
 $$
 
 Each surface is discretized with 101 chordwise points, and the common leading-edge point is stored once. The result is 201 normalized $(X,Y,Z)$ coordinates per section (with $Z=0$), or 2,010 points for the blade. Regeneration of the profiles from the corrected functions reproduces the exported coordinate files to numerical precision.
