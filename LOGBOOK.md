@@ -61,3 +61,118 @@
 ### Next meeting
 - Date: 2026-11-04
 - Main objective: start the work required for Release 1.
+
+
+## 2026-11-04: Release 1 meeting 
+
+### Attendees
+- Pol Olivera
+- David Lopez
+- Daniel Manjón
+
+### Notes
+- Review of the quality criteria and objectives for Release 1.
+- Review of the commercial fan specifications and the CAD dimensions obtained by the group.
+- Calculation of the dimensionless parameters and positioning of the fan in the Cordier diagram.
+- Description of the fan components, proposed materials and preliminary mean-line analysis, including velocity triangles and blade geometry.
+- Development of the preliminary CFD cascade model, including CAD geometry, mesh and boundary conditions.
+- Identification of the relevant experimental variables and proposal of measuring instruments and data acquisition methods.
+- Preliminary application of UNE-EN ISO 5801:2019 and definition of an inlet-chamber test bench.
+- Review of the preliminary uncertainty assessment and identification of aspects requiring further verification in Release 2.
+
+### Decisions made
+- Maintain the low-speed operating condition of 1445 rpm as the design reference.
+- Use the measured CAD dimensions and the preliminary mean-line results as the basis for further design work.
+- Treat the preliminary CFD model as a methodology study and update its geometry and operating conditions in Release 2.
+- Adopt a Category A inlet-chamber configuration with two parallel measuring nozzles as the preliminary experimental proposal.
+- Keep the project as a single report and distinguish estimated performance from measured results.
+
+### Assigned tasks
+- [x] Complete the fan specifications and dimensionless analysis. Assigned to: Design expert.
+- [x] Describe the fan geometry, justify the proposed materials and perform the mean-line analysis. Assigned to: Design expert.
+- [x] Document the preliminary CFD geometry, mesh and boundary conditions. Assigned to: CFD expert.
+- [x] Identify the relevant experimental variables and propose instrumentation and data acquisition. Assigned to: Experimental expert.
+- [x] Propose a test bench based on UNE-EN ISO 5801:2019. Assigned to: Experimental expert.
+- [ ] Verify consistency between the design, CFD and experimental sections for Release 2. Assigned to: All team members.
+
+### Next meeting
+- Date: [2026-12-03]
+- Main objective: review Release 1 feedback and organize the work required for Release 2.
+
+
+## [2026-12-03]: Release 2 meeting
+
+### Attendees
+- Pol Olivera
+- David Lopez
+- Daniel Manjón
+
+### Notes
+- Review of the Release 1 results, limitations and the feedback received from the lecturers.
+- Review of the quality criteria and remaining tasks for Release 2.
+- Review of the radial equilibrium analysis, mean-line corrections, blade geometry and theoretical performance estimates.
+- Identification of the need to update the CFD model using the latest design parameters and to complete turbulence, y+ and grid convergence analyses.
+- Review of the experimental instrumentation, particularly the suitability of the differential-pressure instruments proposed in Release 1.
+- Revision of the test bench geometry, nozzle arrangement, flow conditioning and measurement connections according to UNE-EN ISO 5801:2019 and its 2025 amendment.
+- Preparation of a simplified 3D test bench model in SolidWorks and planning of the uncertainty analysis and User's Guide.
+
+### Decisions made
+- Use the updated radial design and blade geometry as the common reference for the final Design and CFD sections.
+- Complete the CFD verification and performance curves using consistent operating conditions and pressure definitions.
+- Replace the FCO560 pressure calibrators with suitable pressure-measuring instruments and revise the data acquisition and uncertainty analysis accordingly.
+- Retain the Category A inlet-chamber concept, subject to verification of the final geometry and applicable ISO requirements.
+- Use a simplified SolidWorks assembly to illustrate the test bench, measurement stations and instrument connections.
+- Include an operating and safety procedure in the User's Guide, and clearly distinguish proposed tests from actual measurements.
+- Review technical sources and use traceable references and original diagrams wherever possible.
+
+### Assigned tasks
+- [x] Perform the radial equilibrium analysis and update the mean-line design. Assigned to: Design expert.
+- [x] Calculate the spanwise blade geometry and estimate the overall aerodynamic performance. Assigned to: Design expert.
+- [ ] Complete and verify the definitive blade and rotor CAD geometry. Assigned to: Design expert.
+- [ ] Update the CFD geometry and boundary conditions according to the final design. Assigned to: CFD expert.
+- [ ] Select and justify the turbulence models and perform the y+ analysis. Assigned to: CFD expert.
+- [ ] Perform the mesh convergence and GCI analysis. Assigned to: CFD expert.
+- [ ] Post-process the CFD results and obtain the performance curves. Assigned to: CFD expert.
+- [ ] Finalize the test bench dimensions, nozzle geometry and measurement arrangement according to the applicable ISO requirements. Assigned to: Experimental expert. 
+- [ ] Prepare the simplified 3D SolidWorks model of the test bench. Assigned to: Experimental expert.
+- [ ] Select suitable measuring instruments and update the data acquisition system. Assigned to: Experimental expert.
+- [ ] Complete the identification and propagation of measurement uncertainties using the final instrument specifications. 
+- [ ] Complete the test bench design and User's Guide. Assigned to: Experimental expert.
+- [ ] Review the consistency, references and quality criteria of the complete report and prepare the final presentation. Assigned to: All team members.
+
+### Next meeting
+- Date: [2026-12-15]
+- Main objective: review the completed Release 2 sections, resolve remaining issues and prepare the final project presentation.
+
+
+## 2026-12-15: Release 2 follow-up meeting
+
+### Attendees
+- Pol Olivera
+- Daniel Manjón
+
+### Notes
+- Review of the current status of the project and the remaining Release 2 requirements.
+- Update between Pol and Daniel on their respective tasks and the work still required before the final project submission on 2026-12-22.
+- David's contribution to the project is complete, with only two images requiring replacement in the report.
+- Review of the remaining CFD and Experimentation tasks, including the consistency of the results, the test bench design, the instrumentation, the uncertainty analysis and the User's Guide.
+- Planning of the final project presentation, which must be ready by 2027-01-08.
+
+### Decisions made
+- Prioritize the completion of all outstanding Release 2 requirements before the submission deadline on 2026-12-22.
+- Retain David's completed work and update the two remaining images.
+- Coordinate the remaining work between Pol and Daniel and ensure consistency across the Design, CFD and Experimentation sections.
+- Prepare the final presentation and coordinate the contributions of all team members before 2027-01-08.
+
+### Assigned tasks
+- [x] Complete David's technical contribution to the project. Assigned to: David Lopez.
+- [ ] Replace the two remaining images in David's section. Assigned to: Pol Olivera and Daniel Manjón.
+- [ ] Complete the outstanding CFD tasks and integrate the final results into the report. Assigned to: Pol Olivera.
+- [ ] Complete the experimental instrumentation, uncertainty analysis, test bench design and User's Guide. Assigned to: Daniel Manjón.
+- [ ] Review the complete report against the Release 2 quality criteria and submit the final project by 2026-12-22. Assigned to: All team members.
+- [ ] Prepare and rehearse the final project presentation by 2027-01-08. Assigned to: All team members.
+
+### Next meeting
+- Date: To be confirmed.
+- Main objective: review the final report before submission and coordinate the preparation of the project presentation.
+
