@@ -173,6 +173,5 @@
 - [ ] Prepare and rehearse the final project presentation by 2027-01-08. Assigned to: All team members.
 
 ### Next meeting
-- Date: To be confirmed.
-- Main objective: review the final report before submission and coordinate the preparation of the project presentation.
-
+- Date: 2027-01-08
+- Main objective: deliver the final project presentation. By this date, all Release 2 requirements will have been addressed, the final report will have been submitted, and the team will have prepared and rehearsed the presentation.
