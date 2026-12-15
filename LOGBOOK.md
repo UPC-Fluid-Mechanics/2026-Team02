@@ -100,7 +100,7 @@
 - Main objective: review Release 1 feedback and organize the work required for Release 2.
 
 
-## [2026-12-03]: Release 2 meeting
+## 2026-12-03: Release 2 meeting
 
 ### Attendees
 - Pol Olivera
