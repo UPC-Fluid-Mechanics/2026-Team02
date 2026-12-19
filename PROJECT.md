@@ -1003,9 +1003,9 @@ The theoretical pressure rise and nominal motor rating must not be interpreted a
 
 The proposed test chamber is connected to the upstream end of the fan.
 
-![SODECA cross-section](images/Experimentation/SODECA_cross_section.png)
+![SODECA airflow](images/Experimentation/SODECA_airflow.png)
 
-*Figure 6. Fan cross-section and airflow direction. Source: reference STEP model.*
+*Figure 6. Fan cross-section and airflow direction.*
 
 ### 12.1.- Flow measurement and preliminary nozzle sizing
 
