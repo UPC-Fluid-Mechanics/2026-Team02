@@ -953,82 +953,59 @@ The configuration presented here documents the numerical methodology used in Rel
 
 ## 12.- Experimentation: measurement of magnitudes and data acquisition (E1)
 
-The objective of the experimental study is to characterize the aerodynamic performance of the axial fan and establish a methodology for comparison with the theoretical design and CFD results.
+The objective of the experimental study is to characterize the aerodynamic performance of the axial fan and compare the results with Design and CFD under equivalent geometrical and operating conditions.
 
-The selected test specimen is the complete commercial SODECA **THT/IMP-C-UNI-50-2/4T-6**, corresponding to the STEP model selected by the group. The proposed experimental tests will be carried out at the low-speed setting of **1,445 rpm**.
-
-The reference parameters adopted from Sections 1–3 are:
+The reference parameters are obtained from Sections 1–3 and 10.5. The commercial SODECA STEP model is used as a geometric and visual reference.
 
 | Parameter | Symbol | Reference value |
 |:--|:--:|--:|
 | Rotational speed | $n$ | 1,445 rpm |
 | Reference airflow | $Q$ | 9,770 m³/h (2.714 m³/s) |
-| Nominal impeller diameter | $D_{nom}$ | 500 mm |
 | Rotor diameter | $D_t$ | 494 mm |
 | Hub diameter | $D_h$ | 130.5 mm |
-| Geometric outlet diameter | $D_{out}$ | 514 mm |
+| Outlet diameter | $D_{out}$ | 514 mm |
 | Number of blades | $Z$ | 6 |
 | Reference air density | $\rho$ | 1.20 kg/m³ |
-| Nominal outlet air velocity | $v_{jet}$ | 13.09 m/s |
-| Estimated jet dynamic pressure | $p_{d,jet}$ | 102.97 Pa |
+| Outlet air velocity | $v_{jet}$ | 13.09 m/s |
+| Reference thrust | $F$ | 40.55 N |
+| Theoretical net pressure rise | $\Delta p_{0,net}$ | 106.85 Pa |
 | Nominal motor rating | $P_{nom}$ | 1.30 kW |
-| Estimated electrical input power | $P_{el,est}$ | 558.88 W |
 
 *Table 14. Reference fan parameters.*
 
-These parameters are used as preliminary inputs for the selection of the measuring instruments and the sizing of the test bench.
+The following quantities are required for the proposed experimental characterization:
 
-The commercial test specimen is distinct from the theoretical rotor described in Design. Furthermore, the preliminary CFD model described in Section 11 corresponds to an earlier design iteration. A direct comparison between experimental, theoretical and numerical results will therefore require consistent geometries, operating conditions and pressure definitions.
-
-The following magnitudes are considered relevant for the experimental characterization:
-
-| Quantity | Proposed measurement or calculation | Purpose |
+| Quantity | Measurement method | Purpose |
 |:--|:--|:--|
-| Air volume flow rate, $Q$ (m³/s) | Calibrated nozzle bank and differential-pressure sensor. | Determine the operating point. |
-| Fan static and total pressures, $p_{fs}$ and $p_f$ (Pa) | Chamber pressure relative to ambient and calculation according to the test configuration. | Obtain pressure–flow characteristic curves. |
-| Rotational speed, $n$ (rpm) | Optical tachometer. | Verify rotational speed and operating stability. |
-| Air temperature, $T$ (°C) | Thermocouple and data logger. | Calculate air density. |
-| Atmospheric pressure, $p_a$ (Pa) | Digital barometer. | Calculate air density. |
-| Relative humidity, $RH$ (%) | Digital hygrometer. | Improve air density estimation. |
-| Electrical active input power, $P_{\mathrm{el}}$ (W) | Three-phase power analyser connected to the test fan supply, excluding the auxiliary fan. | Determine actual electrical consumption. |
-| Shaft torque, $M$ (N·m), if accessible | Torque sensor, provided that its installation does not modify the test configuration. | Determine mechanical shaft power. |
+| Airflow, $Q$ | Nozzle bank and differential-pressure sensor | Operating point |
+| Static and total pressure, $p_{fs}$ and $p_f$ | Pressure measurements and calculations | Performance curves |
+| Rotational speed, $n$ | Optical tachometer | Speed verification |
+| Air temperature, $T$ | Thermocouple and data logger | Air density |
+| Atmospheric pressure, $p_a$ | Barometer | Air density |
+| Relative humidity, $RH$ | Hygrometer | Air density |
+| Electrical input power, $P_{el}$ | Three-phase power analyser | Power consumption |
 
 *Table 15. Experimental quantities and measurement methods.*
 
-From these measurements, the air power can be estimated at low pressure rise:
+At low pressure rise, the air power and overall electrical-input efficiency can be estimated as:
 
 $$
-P_{\mathrm{air}}\approx Qp_f
+P_{air}\approx Qp_f
 $$
 
-The overall electrical-input efficiency can then be calculated as:
-
 $$
-\eta_{\mathrm{el}}=\frac{P_{\mathrm{air}}}{P_{\mathrm{el}}}
+\eta_{el}=\frac{P_{air}}{P_{el}}
 $$
 
-If shaft torque measurements are available, the mechanical shaft power can also be calculated:
+Direct shaft torque measurement is not included because the motor is integrated into the fan assembly.
 
-$$
-P_{\mathrm{shaft}}=\frac{2\pi nM}{60}
-$$
+The theoretical pressure rise and nominal motor rating must not be interpreted as measured experimental values. Direct thrust measurement is not included in the proposed test bench.
 
-The corresponding fan efficiency based on shaft power is:
-
-$$
-\eta_{\mathrm{fan}}=\frac{P_{\mathrm{air}}}{P_{\mathrm{shaft}}}
-$$
-
-The estimated jet dynamic pressure of approximately 103 Pa must not be interpreted as a measured fan total-pressure rise. Similarly, the nominal motor rating of 1.30 kW and the estimated electrical input of 558.88 W do not represent measured electrical consumption.
-
-
-According to the group's CAD measurements, the STEP cross-section indicates an internal diameter of 514 mm at both ends.
-
-The intended airflow direction through the commercial fan is shown in Figure 6. The proposed test chamber will be connected to the upstream end of the fan. The mounting plate, sealing system and structural supports will be defined in Section 14.2.
+The proposed test chamber is connected to the upstream end of the fan.
 
 ![SODECA cross-section](images/Experimentation/SODECA_cross_section.png)
 
-*Figure 6. SODECA longitudinal section and intended airflow. Source: group's CAD model.*
+*Figure 6. Fan cross-section and airflow direction. Source: reference STEP model.*
 
 ### 12.1.- Flow measurement and preliminary nozzle sizing
 
