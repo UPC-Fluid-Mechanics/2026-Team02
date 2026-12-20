@@ -784,172 +784,348 @@ The theoretical results constitute numerical reference values and must not be in
 
 ## 11.- Computational fluid dynamics (CFD)
 
-The CFD work presented in this release corresponds to a **preliminary two-dimensional cascade simulation** based on the methodology developed in the C3 course notebook. Its purpose at this stage is to define and test the CAD preparation, mesh strategy and boundary conditions required for the numerical analysis.
+The numerical study was developed progressively from a two-dimensional isolated airfoil to a periodic blade cascade and, finally, to the complete three-dimensional rotor. The objective was to compare the aerodynamic behaviour predicted by CFD with the theoretical results obtained in the Design phase while progressively incorporating the effects of blade interaction, radial geometry, tip clearance and three-dimensional flow.
 
-**Assumption 12 (preliminary CFD iteration):** The CFD model was generated before the rotor dimensions were updated using the measurements obtained from the group's CAD assembly. Consequently, the simulation corresponds to an earlier mean-line design iteration and must not be interpreted as a numerical validation of the current geometry defined in Section 9.
+The three CFD configurations are linked to the final Design parameters defined in Section 10.7:
 
-The main differences are summarised below:
+- **C2 - isolated airfoil:** section S06 of the final blade design.
+- **C3 - periodic cascade:** section S06 with the final pitch, stagger angle and inlet velocity triangle.
+- **C4/C5 - complete rotor:** six-blade rotor at 1445 rpm, including the complete radial blade geometry.
 
-| Parameter | Preliminary CFD case | Current design, Section 9 |
-|:--|--:|--:|
-| Mean radius $r_m$ (mm) | 187.50 | 156.125 |
-| Blade pitch $s$ (mm) | 196.35 | 163.49 |
-| Blade chord $l$ (mm) | 47.0 | 57.5 |
-| Blade count $Z$ | 6 | 6 |
-| Rotational speed $N$ (rpm) | 1445 | 1445 |
+All simulations were performed in SimScale using incompressible air and the (k-\omega) SST turbulence model. Wall functions were used for the solid surfaces. The adequacy of the near-wall mesh was assessed through the (y^+) distribution and is discussed for each configuration.
 
-The CFD geometry and operating conditions will therefore be updated in Release 2 once the blade geometry and radial design have been established.
+## 11.1 Isolated airfoil analysis and grid sensitivity (C2)
 
-## 11.1 CAD description
+The isolated-airfoil simulation was performed using section S06 of the final rotor design. This section was selected because it is located at 55.6% of the blade span and provides an intermediate representation of the aerodynamic loading.
 
-The preliminary numerical model represents a single blade passage of the rotor at the mean radius. Periodic boundaries are used in the pitchwise direction so that only one blade section has to be simulated.
+The reference parameters were:
 
-The airfoil used in this preliminary model is a **NACA 65(1)-212** profile. This profile is adopted as a numerical reference because it is the profile used in the C3 cascade exercise. It is **not assumed to be the actual SODECA blade profile or the final profile of the designed rotor**.
-
-The geometry was obtained by modifying the original C3 airfoil model in SimScale. The original profile was first scaled to a chord of 60 mm and rotated to the $50^\circ$ stagger angle used in the classroom example. For the project simulation, an additional scale factor was applied:
-
-$$
-\frac{47}{60}=0.7833,
-$$
-
-resulting in a preliminary chord:
-
-$$
-l=\boxed{47\ \mathrm{mm}}.
-$$
-
-An additional rotation of $3^\circ$ was applied around the $z$ axis, resulting in a total preliminary stagger angle:
-
-$$
-\xi=50^\circ+3^\circ=\boxed{53^\circ}.
-$$
-
-For this iteration, the blade pitch was:
-
-$$
-s=\boxed{196.35\ \mathrm{mm}},
-$$
-
-and therefore:
-
-$$
-\frac{s}{l}=\frac{196.35}{47}
-=\boxed{4.18}.
-$$
-
-The pitchwise limits of the computational domain were consequently placed at:
-
-$$
-y=\pm\frac{s}{2}
-=\boxed{\pm0.098175\ \mathrm{m}}.
-$$
-
-The $x$ direction represents the axial direction of the fan and the $y$ direction represents the tangential direction of the cascade. The domain is treated as a quasi-two-dimensional blade passage following the approach of the C3 exercise.
-
-The resulting CAD therefore represents a simplified mean-radius cascade and does not include the hub, casing, blade radial variation, tip clearance or the complete three-dimensional rotor.
-
-<img width="1000" alt="Preliminary NACA 65(1)-212 airfoil geometry" src="images/CFD/CFD_geometry.png" />
-
-*Figure 4. Preliminary NACA 65(1)-212 airfoil geometry used in the two-dimensional cascade model in SimScale.*
-
-## 11.2 Mesh description
-
-A **Hex-dominant parametric mesh** was used following the C3 numerical methodology.
-
-The background computational domain was defined by the following limits:
-
-| Coordinate | Minimum (m) | Maximum (m) |
-|:--|--:|--:|
-| $x$ | -0.300 | 0.900 |
-| $y$ | -0.098175 | 0.098175 |
-| $z$ | 0 | 0.060 |
-
-The main background mesh discretisation was:
-
-$$
-\boxed{100\times10\times1}.
-$$
-
-Only one cell is used in the $z$ direction because the objective of this simulation is to approximate the flow through a two-dimensional cascade section.
-
-A local refinement region was introduced around the airfoil and its near wake. The refinement box extends from:
-
-$$
-(-0.05,-0.098175,0)
-$$
-
-to:
-
-$$
-(0.15,0.098175,0.06)\;\mathrm{m}.
-$$
-
-A **refinement level of 2** was assigned to this region.
-
-A boundary-layer mesh was also applied to the airfoil surface. The settings used were:
-
-| Boundary-layer parameter | Value |
+| Parameter | Value |
 |:--|--:|
-| Number of layers | 2 |
-| Expansion ratio | 1.2 |
-| Final layer thickness | 0.5 |
-| Minimum thickness | 0.01 |
+| Chord | 41 mm |
+| Reynolds number | 76,227 |
+| Angle of attack | 4.277º |
+| Reference C<sub>L</sub> from Design | 0.817596 |
+| Reference C<sub>D</sub> from Design | 0.025210 |
+| Reference (C<sub>L</sub>/C<sub>D</sub>) | 32.431 |
 
-These settings follow the preliminary meshing strategy introduced in C3. The mesh is refined close to the blade and in the wake, where the largest velocity gradients are expected.
+Three successively refined meshes were generated while maintaining the same geometry, boundary conditions and local-refinement strategy. The final aerodynamic coefficients obtained from the integrated forces were:
 
-No formal grid-convergence or GCI analysis is performed in this preliminary Release 1 model. According to the project structure, the detailed mesh verification and GCI assessment will be addressed in Release 2.
+| Mesh | Approx. cells | C<sub>L</sub> | C<sub>D</sub> | Mean y<sup>+</sup> |
+| :-- | --: | --: | --: | --: |
+| Coarse | ($0.91 \times 10^6$) | 0.79586 | 0.03454 | 45.59 |
+| Medium | ($1.8 \times 10^6$) | 0.75993 | 0.03017 | 31.45 |
+| Fine | ($3.4 \times 10^6$) | 0.71179 | 0.02664 | 22.32 |
 
-<img width="1000" alt="Computational mesh with local refinement around the airfoil" src="images/CFD/mesh_refinement.png" />
+The aerodynamic forces were stable over the final iterations of the three runs. However, the evolution of the coefficients shows that mesh refinement still has a significant influence on the solution. In particular, C<sub>L</sub> decreases by approximately 6.3% from the Medium to the Fine mesh, while C<sub>D</sub> decreases by approximately 11.7%.
 
-*Figure 5. Computational mesh of the two-dimensional cascade domain, showing the local refinement region around the airfoil.*
-
-## 11.3 Boundary conditions
-
-Air was assigned as the working fluid and the flow was modelled as incompressible.
-
-The inlet boundary condition corresponds to the velocity triangle used in the preliminary CFD iteration. The imposed relative velocity components were:
-
-$$
-\mathbf{w}_1=
-(18.429,\ 28.373,\ 0)
-\;\mathrm{m/s}.
-$$
-
-Therefore, the relative inlet flow angle was:
+A Grid Convergence Index analysis was carried out following the methodology of the C2 course notebook. The two-dimensional cell counts obtained from one of the symmetry planes were:
 
 $$
-\beta_1=
-\tan^{-1}\left(
-\frac{28.373}{18.429}
-\right)
-=\boxed{56.995^\circ}.
+N_{\text{coarse}}=59,741,\qquad
+N_{\text{medium}}=118,325,\qquad
+N_{\text{fine}}=222,658.
 $$
 
-Considering the preliminary stagger angle $\xi=53^\circ$, the corresponding chord-referenced incidence in this numerical case is:
+The corresponding relative grid sizes were:
 
 $$
-i_{CFD}=\beta_1-\xi
-=56.995^\circ-53^\circ
-=\boxed{3.995^\circ\approx4^\circ}.
+h_{\text{coarse}}=1.4073,\qquad
+h_{\text{medium}}=1,\qquad
+h_{\text{fine}}=0.7290.
 $$
 
-This incidence corresponds specifically to the **preliminary CFD case** and must not be interpreted as the definitive design incidence of the final blade profile.
+For C<sub>L</sub>, the apparent order was approximately (p=1.22), with a Fine-grid GCI of approximately 17.9%. Nevertheless, the sequence did not follow a consistent asymptotic convergence trend, and therefore the extrapolated value cannot be considered a reliable grid-independent solution.
 
-The boundary conditions applied in SimScale were:
+For C<sub>D</sub>, the apparent order was approximately (p=0.41) and the Fine-grid GCI exceeded 100%. This confirms that drag is particularly sensitive to the mesh and near-wall treatment in the present configuration.
 
-| Boundary | Type | Condition |
-|:--|:--|:--|
-| Minimum $x$ | Velocity inlet | $\mathbf{w}_1=(18.429,\ 28.373,\ 0)$ m/s |
-| Maximum $x$ | Pressure outlet | Static pressure $p=0$ Pa |
-| Minimum and maximum $y$ | Periodic | Repetition of the neighbouring blade passages |
-| Airfoil surface | Wall | No-slip wall with turbulence wall function |
-| Minimum and maximum $z$ | Symmetry | Quasi-two-dimensional approximation |
+The y<sup>+</sup> values also changed systematically with refinement. The Coarse and Medium meshes had mean values of 45.59 and 31.45 respectively, while the Fine mesh decreased to 22.32. Therefore, the three meshes do not remain in exactly the same wall-function regime. This limits the strict interpretation of the GCI as a pure spatial-discretisation uncertainty.
 
-The periodic boundaries reproduce an infinite cascade with the specified blade pitch, while the symmetry conditions suppress the intended spanwise variation of the preliminary two-dimensional model.
+Consequently, the C2 study is interpreted as a mesh-sensitivity analysis rather than a demonstration of mesh independence. The calculated GCI values are retained because they quantify the observed sensitivity, but no extrapolated coefficient is adopted as a definitive CFD result.
 
-A force-and-moment result control was applied to the same airfoil wall surface used in the wall boundary condition. This allows the aerodynamic forces acting on the blade section to be monitored during the calculation.
+## 11.2 Periodic blade-cascade analysis (C3)
 
-The configuration presented here documents the numerical methodology used in Release 1. Since the theoretical design was subsequently updated using the measured CAD rotor dimensions, the pitch, chord and inlet velocity components of this CFD case will be revised before using CFD results for the definitive rotor assessment.
+The second numerical configuration represents one blade passage at section S06 using periodic boundaries. Unlike the preliminary Release 1 model, the geometry and inlet conditions correspond to the final blade design.
+
+The main parameters were:
+
+| Parameter | Value |
+|:--|--:|
+| Chord | 41 mm |
+| Blade pitch | 174.068 mm |
+| Stagger angle | 54.974º |
+| Inlet axial velocity ($c_{x,1}$) | 14.123 m/s |
+| Inlet tangential velocity ($c_{y,1}$) | 25.153 m/s |
+| Inlet relative-flow angle ($\beta_1$) | $60.686^\circ$ |
+| Nominal incidence | $5.711^\circ$ |
+| Design outlet angle ($\beta_2$) | $57.685^\circ$ |
+| Design total-pressure loss | 5.368 Pa |
+
+The final mesh contained 392,856 cells and included automatic boundary-layer cells around the blade. The mesh passed the SimScale topology check and the simulation was run for 1000 steady-state iterations using the $k-\omega$ SST model.
+
+The integrated forces reached a stable value during the final iterations. Some turbulence residuals remained above the specified absolute tolerance, although the monitored aerodynamic quantities were effectively stationary.
+
+The final $y^+$ statistics on the blade were:
+
+$$
+y^+_{\text{min}}=0.20,\qquad
+\overline{y^+}=3.55,\qquad
+y^+_{\text{max}}=26.4.
+$$
+
+These values lie mainly below the classical log-law range used for wall functions. The result is therefore retained with this limitation explicitly recognised rather than interpreted as an optimally resolved near-wall solution.
+
+The main outlet results were:
+
+$$
+\Delta p_{0,\text{CFD}}\approx4.21\ \mathrm{Pa}, \qquad \beta_{2,\text{CFD}}\approx57.81^\circ.
+$$
+
+The comparison with Design is:
+
+| Quantity | Design | CFD | Difference |
+| :--- | :---: | :---: | :---: |
+| Outlet relative-flow angle ($\beta_2$) | $57.685^\circ$ | $57.81^\circ$ | $+0.12^\circ$ |
+| Total-pressure loss | 5.368 Pa | 4.215 Pa | $-21.5\%$ |
+
+The outlet flow angle agrees closely with the theoretical velocity triangle. The total-pressure loss shows a larger difference and is more sensitive to turbulence modelling, wall treatment and the method used to average the outlet quantities. SimScale Area average values were used; therefore, the result is not equivalent to a mass-flow-weighted average.
+
+No additional incidence sweep was performed because the nominal operating point was sufficient for the objectives of Release 2 and the complete three-dimensional rotor simulation was prioritised.
+
+## 11.3 Complete three-dimensional rotor model (C4)
+
+The final CFD stage represents the complete six-blade rotor. The rotor geometry was generated from the ten radial sections defined in Section 10 and verified as a single solid before preparing the fluid domain.
+
+The principal rotor dimensions are:
+
+$$
+D_t=494\ \mathrm{mm},
+\qquad
+D_h=130.5\ \mathrm{mm},
+\qquad
+Z=6.
+$$
+
+The internal casing diameter used for the outlet duct is 514 mm. The resulting radial tip clearance between the rotor and the duct is approximately 10 mm.
+
+The computational fluid domain consists of a large upstream plenum, a rounded contraction and the downstream cylindrical duct. The complete rotor volume was subtracted from this domain.
+
+<img width="1000" alt="Three-dimensional CFD fluid domain used for the complete rotor simulation" src="images/CFD/Release2/C4_fluid_domain.png" />
+
+Figure X. Fluid domain used for the complete three-dimensional rotor simulation.
+
+A cylindrical rotating region surrounding the rotor was defined using the Multiple Reference Frame approach. The rotor axis corresponds to the global $x$ direction and the prescribed angular velocity is:
+
+$$
+N=1445\ \mathrm{rpm} \qquad \left(\omega = \boxed{151.32\ \mathrm{rad/s}}\right).
+$$
+
+The MRF rotation direction was selected so that the resulting fan flow is directed from the upstream plenum towards the downstream duct, defined as the positive $x$ direction.
+
+The final physical and numerical configuration was:
+
+| Setting | Adopted configuration |
+| :--- | :--- |
+| Flow model | Steady, incompressible |
+| Fluid | Air |
+| Turbulence model | $k-\omega$ SST |
+| Wall treatment | Wall function |
+| Rotor modelling | MRF rotating zone |
+| Rotational speed | 1445 rpm |
+| Inlet | Total gauge pressure ($p_{0,1}=0\ \mathrm{Pa}$) |
+| Outlet | Prescribed static gauge pressure |
+| Solid surfaces | No-slip walls |
+| Simulation length | 1000 iterations |
+
+The use of pressure boundary conditions makes the airflow an output of the simulation rather than an imposed input. At the free-delivery condition, both the inlet total gauge pressure and outlet static gauge pressure are set to zero.
+
+## 11.4 Mesh, convergence and near-wall treatment
+
+A Standard SimScale mesh with Fineness 4 was used for the complete rotor model. The final mesh contained:
+
+$$
+802,859\ \mathrm{elements},
+\qquad
+209,068\ \mathrm{nodes}.
+$$
+
+Automatic boundary-layer generation produced prism elements at the walls.
+
+<img width="1000" alt="Fineness 4 mesh around the complete rotor" src="images/CFD/Release2/C4_mesh_rotor_F4.png" />
+
+Figure X. Fineness 4 mesh used for the complete rotor simulation.
+
+Most mesh-quality indicators were within usable limits, although a small number of highly non-orthogonal tetrahedra remained. The maximum tetrahedral non-orthogonality was approximately $89^\circ$, with 87 tetrahedra above $88^\circ$. The minimum scaled Jacobian was approximately 0.0047. These local low-quality cells are retained as a limitation of the three-dimensional model.
+
+Convergence was evaluated using residuals together with the rotor torque and outlet-area monitors. The residual history for the free-delivery simulation is shown below.
+
+<img width="1000" alt="Residual history of the free-delivery complete-rotor simulation" src="images/CFD/Release2/C4_p0_residuals.png" />
+
+Figure X. Residual evolution for the (p_2=0) Pa operating point.
+
+Although the residuals do not reach machine-level convergence, the monitored physical quantities become approximately stationary over the final iterations. Using the final 100 iterations of the free-delivery run:
+
+$$
+\overline{U}_{x,2}=6.472\ \mathrm{m/s}, \qquad
+\overline{p}_{0,2}=34.75\ \mathrm{Pa}, \qquad
+M_x=2.305\ \mathrm{N\cdot m}.
+$$
+
+The $y^+$ field was also inspected on the rotor surfaces.
+
+<img width="1000" alt="Y-plus distribution on the rotor at the free-delivery point" src="images/CFD/Release2/C5_yplus_rotor_p0.png" />
+
+Figure X. (y^+) distribution on the complete rotor at free delivery.
+
+The distribution is heterogeneous. Most blade surfaces remain in the lower and intermediate part of the plotted range, with locally higher values near blade edges and the root region. No generalised region with $y^+>300$ was observed. However, parts of the blades fall below the preferred log-law range for a pure wall-function treatment.
+
+The three-dimensional near-wall solution is therefore considered adequate for the present engineering comparison but **not a fully wall-resolved or mesh-independent CFD solution**.
+
+## 11.5 Flow-field post-processing at free delivery
+
+The free-delivery simulation was used to inspect the main three-dimensional flow features.
+
+The axial static-pressure field shows the pressure redistribution in the vicinity of the rotor and through the transition towards the downstream duct.
+
+<img width="1000" alt="Static-pressure field on an axial plane at free delivery" src="images/CFD/Release2/C5_pressure_axial_p0.png" />
+
+Figure X. Static-pressure distribution on an axial cutting plane at the free-delivery operating point.
+
+The velocity-magnitude field shows the acceleration associated with the contraction and the non-uniform flow immediately downstream of the rotor.
+
+<img width="1000" alt="Velocity magnitude on an axial plane at free delivery" src="images/CFD/Release2/C5_velocityMagnitude_axial_p0.png" />
+
+Figure X. Velocity magnitude on an axial cutting plane at the free-delivery operating point.
+
+A transverse plane downstream of the rotor was coloured using the (y)-component of velocity. The positive and negative regions across the section show that a tangential velocity component remains in the wake.
+
+<img width="1000" alt="Tangential velocity component downstream of the rotor" src="images/CFD/Release2/C5_swirl_velocityY_p0.png" />
+
+Figure X. Downstream (y)-velocity component showing residual swirl at the free-delivery operating point.
+
+This residual swirl represents kinetic energy that is not directly converted into static pressure in the present configuration.
+
+## 11.6 CFD performance curves (C5)
+
+The fan characteristic was obtained by repeating the complete-rotor simulation with progressively increasing static outlet pressure while maintaining the same mesh, MRF speed and remaining boundary conditions.
+
+The imposed outlet static pressures were:
+
+$$
+p_2=
+0,\ 50,\ 100,\ 150,\ 200,\ 250\ \mathrm{Pa}.
+$$
+
+For each operating point, the mean rotor torque, outlet axial velocity and outlet total pressure were obtained from the final iterations.
+
+The outlet area is:
+
+$$
+A_2 = 0.20750\ \mathrm{m^2}.
+$$
+
+The volume flow rate was calculated as:
+
+$$
+Q=\overline{U}_{x,2}A_2.
+$$
+
+Because the inlet total gauge pressure is zero:
+
+$$
+\Delta p_0 = \overline{p}_{0,2}.
+$$
+
+The mechanical power transferred at the rotor was evaluated from:
+
+$$
+P_m=|M_x|\omega.
+$$
+
+Finally, the aerodynamic efficiency was estimated as:
+
+$$
+\eta=
+\frac{Q\Delta p_0}{P_m}.
+$$
+
+The resulting operating points are:
+
+| $p_2$ (Pa) | $Q$ (m³/s) | $Q$ (m³/h) | $\Delta p_0$ (Pa) | $M_x$ (N·m) | $P_m$ (W) | $\eta$ |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 1.343 | 4,835 | 34.75 | 2.305 | 348.7 | 13.4% |
+| 50 | 0.872 | 3,139 | 71.14 | 2.733 | 413.6 | 15.0% |
+| 100 | 0.426 | 1,535 | 116.18 | 3.349 | 506.8 | 9.8% |
+| 150 | 0.091 | 329 | 154.88 | 3.846 | 582.0 | 2.4% |
+| 200 | 0 | 0 | 200.00 | 3.977 | 601.7 | — |
+| 250 | 0 | 0 | 250.00 | 4.365 | 660.5 | — |
+
+The total-pressure characteristic for the useful operating branch is shown below.
+
+<img width="1000" alt="CFD total-pressure characteristic versus airflow" src="images/CFD/Release2/C5_dp0_vs_Q.png" />
+
+Figure X. CFD total-pressure rise as a function of airflow.
+
+As the imposed system resistance increases, the volume flow rate decreases and the total pressure rise increases, which is the expected qualitative behaviour of an axial fan characteristic.
+
+The corresponding mechanical power is:
+
+<img width="1000" alt="CFD rotor mechanical power versus airflow" src="images/CFD/Release2/C5_Pm_vs_Q.png" />
+
+Figure X. Rotor mechanical power as a function of airflow.
+
+The calculated aerodynamic efficiency is:
+
+<img width="1000" alt="CFD aerodynamic efficiency versus airflow" src="images/CFD/Release2/C5_eta_vs_Q.png" />
+
+Figure X. CFD aerodynamic efficiency as a function of airflow.
+
+Among the simulated points, the highest calculated efficiency occurs for the $p_2=50\ \mathrm{Pa}$ case:
+
+$$
+Q\approx0.872\ \mathrm{m^3/s},
+\qquad
+\Delta p_0\approx71.1\ \mathrm{Pa},
+\qquad
+\eta\approx15.0\%.
+$$
+
+This point is the highest-efficiency **discrete simulated operating point**, but it should not be interpreted as the exact fan BEP because only a limited number of pressure conditions were simulated.
+
+At $p_2=150\ \mathrm{Pa}$ the flow rate has already decreased to approximately 0.091 m³/s and the solution approaches a very-low-flow regime. For $p_2=200$ and 250 Pa the outlet monitor returned zero mean axial velocity and a total pressure equal to the imposed static pressure. These cases are therefore not included in the useful efficiency curve and are interpreted as operation beyond the useful steady MRF branch, where blockage, recirculation or stall-related behaviour may dominate.
+
+## 11.7 Comparison with the theoretical design and CFD limitations
+
+The theoretical Design phase predicts the following nominal operating point:
+
+$$
+Q_{\text{design}} \approx 2.714\ \mathrm{m^3/s} \quad (9,770\ \mathrm{m^3/h}),
+\qquad
+\Delta p_{0,\text{design}} \approx 106.85\ \mathrm{Pa}.
+$$
+
+The three-dimensional CFD curve does not reach this airflow. At free delivery, the calculated flow rate is:
+
+$$
+Q_{\text{CFD},p_2=0} \approx 1.343\ \mathrm{m^3/s},
+$$
+
+which is approximately 50% lower than the Design reference airflow. The pressure and flow combinations predicted by the complete CFD model therefore differ substantially from the theoretical nominal point.
+
+This difference must be interpreted considering that the two models have different levels of physical detail. The Design model is based mainly on radial equilibrium, velocity triangles and two-dimensional profile losses, whereas the complete CFD calculation includes the three-dimensional rotor geometry, tip clearance, hub and casing effects, secondary flows and downstream swirl.
+
+At the same time, the CFD model itself has relevant numerical limitations:
+
+* grid independence was not demonstrated for the complete three-dimensional rotor;
+* the F4 mesh contains a small number of low-quality elements;
+* $y^+$ is not uniformly within the preferred wall-function range;
+* the MRF approach is steady and cannot reproduce inherently unsteady blade-passage or stall phenomena;
+* the outlet performance quantities are obtained from area-averaged monitors;
+* the low-flow operating points are increasingly difficult to represent with a steady pressure-driven model.
+
+For these reasons, the CFD results are used as an engineering comparison and as an assessment of the expected aerodynamic trends, rather than as a fully validated prediction of the commercial fan performance.
+
+The progressive C2–C5 study nevertheless provides three useful levels of verification: the isolated section identifies mesh and near-wall sensitivity, the periodic cascade reproduces the designed outlet flow angle with good agreement, and the complete rotor provides the three-dimensional flow field and numerical performance characteristic required for Release 2.
 
 ## 12.- Experimentation: measurement of magnitudes and data acquisition (E1)
 
