@@ -1465,6 +1465,29 @@ ISO limits are obtained from Tables 12 and 13 of UNE-EN ISO 5801:2019/A1:2025 [2
 
 Nozzle calibration and appropriate electrical measurement ranges are required to improve the estimated uncertainties. Final compliance must be verified experimentally, including repeatability, leakage and chamber pressure corrections.
 
+## 14.- Application of ISO 5801 and test bench design
+
+### 14.1.- Installation category and reference facilities
+
+A **Category A inlet-chamber configuration (free inlet and free outlet)** is selected according to UNE-EN ISO 5801:2019, Sections 6.2 and 9.4 [17].
+
+The fan is mounted directly on the chamber wall, without additional inlet or outlet ducts. The large chamber cross-section reduces airflow velocity and facilitates inlet pressure measurement.
+
+![Standard axial fan inlet chamber](images/Experimentation/ISO5801_Axial_Fan_Chamber.png)
+
+*Figure X. Axial fan inlet chamber [17, Fig. 9(a), p. 41].*
+
+Two existing test facilities are considered:
+
+- **EP BTB15,000 [25]:** industrial test bench based on AMCA 210, using measuring nozzles and covering a flow rate range of 150–15,000 m³/h.
+- **Stellenbosch University [26]:** Category A axial fan test facility with an auxiliary fan, airflow regulation and flow-conditioning elements.
+
+![Stellenbosch University test facility](images/Experimentation/Stellenbosch_test_bench.png)
+
+*Figure X. Category A experimental facility [26, Fig. 3].*
+
+The proposed test bench combines these concepts with the multiple-nozzle measurement system described in ANSI/AMCA 210-25, Figure 15 [16], and the instrumentation selected in Section 12.
+
 ## X.- References
 
 [1] UPC. P1 — Preparing the course. Advanced Fluid Dynamic Design.
