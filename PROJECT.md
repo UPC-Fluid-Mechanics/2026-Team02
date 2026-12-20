@@ -1193,47 +1193,94 @@ Since shaft torque is not measured, the overall electrical-input efficiency diff
 
 ### 12.1.- Flow measurement
 
-We selected elliptical-entry nozzles for the inlet chamber because they have relatively low pressure losses and are less sensitive to inlet turbulence [17, Annex A.2]. An ISA 1932 or long-radius nozzle would require a duct, while a bellmouth inlet would draw air directly from open space [11, 17].
+Considering the reference airflow of 2.714 m³/s and the relatively low pressure rise of the axial fan, multiple elliptical-entry nozzles are selected for airflow measurement.
 
-#### 12.1.1.- Nozzle geometry and sizing
+Unlike ISA 1932 and long-radius nozzles, which are installed in ducts, multiple nozzles are suitable for chamber configurations and provide relatively low pressure losses and reduced sensitivity to inlet turbulence [11, 17].
 
-The chamber uses one interchangeable pair of identical, diametrically opposed nozzles at a time. Both are open during performance tests. Each nozzle has a quarter-elliptical inlet with semi-axes $d$ and $0.667d$, followed by a cylindrical throat of diameter $d$ and length $0.6d$. Pressure taps are located in the chamber on either side of the nozzle plate [17, Fig. A.3(b)].
+#### 12.1.1.- Nozzle geometry
+
+The nozzle geometry is based on Figure A.3(b) of UNE-EN ISO 5801:2019 [17], corresponding to elliptical-entry nozzles without throat pressure taps.
 
 <p align="center">
-  <img src="images/Experimentation/Nozzle.webp" width="46%" alt="SolidWorks model of the 340 mm nozzle">
-  <img src="images/Experimentation/Nozzle_Airflow.webp" width="40%" alt="Nozzle section in mm. Flow enters the wide end and exits through the 340 mm throat.">
+  <img src="images/Experimentation/ISO5801_Nozzle.webp" width="350" alt="Standard elliptical-entry nozzle">
 </p>
 
-*Figure X. Ø340 mm nozzle and airflow direction. Team CAD based on [17].*
+*Figure X. Standard nozzle geometry [17, Fig. A.3(b), p. 95].*
 
-For two nozzles, the total throat area is $A_n=\pi d^2/2$. At the design flow of 2.714 m³/s, two Ø340 mm nozzles give $Q/A_n=14.95$ m/s. At the CFD free-delivery estimate of 1.343 m³/s, the same pair gives only 7.40 m/s. A Ø240 mm pair gives 14.84 m/s at this lower flow.
+The inlet profile is defined by a quarter ellipse with semi-axes $d$ and $0.667d$, followed by a cylindrical throat of length $L=0.6d$.
 
-The AMCA criterion of 14 m/s applies at free delivery ($p_{fs}=0$) [16, §5.3.2]. The actual free-delivery flow must be verified.
+For a throat diameter of 340 mm, the nominal inlet diameter is 793.56 mm and the total length is 544 mm.
 
-#### 12.1.2.- Flow calculation
+<p align="center">
+  <img src="images/Experimentation/Nozzle_340.webp" width="850" alt="Nozzle geometry and SolidWorks model">
+</p>
 
-The measured pressure difference is $\Delta p_n=p_{up}-p_{down}$. For identical nozzles [17, Eqs. A.2–A.4],
+*Figure X. Nozzle dimensions and SolidWorks model.*
+
+The outlet edge must be square, sharp and free from burrs. Manufacturing tolerances and surface finish must comply with Annex A.4.2 and its amendment [17, 24].
+
+#### 12.1.2.- Nozzle sizing
+
+Two identical, diametrically opposed nozzles operating simultaneously are proposed. Interchangeable pairs allow different airflow ranges to be covered.
+
+As a complementary sizing criterion, ANSI/AMCA 210-25 [16] specifies a minimum nozzle discharge velocity of 14 m/s at free delivery.
+
+The maximum throat diameter for two identical nozzles is estimated as:
 
 $$
-q_m=\varepsilon C_d A_n\sqrt{2\rho_{up}\Delta p_n},
-\qquad Q=\frac{q_m}{\rho_1}.
+d_{max}=\sqrt{\frac{4Q}{2\pi v_{min}}}
 $$
 
-Here $\varepsilon$ is the expansibility factor, $C_d$ the discharge coefficient and $\rho_1$ the fan inlet density. For sizing, we used $\rho_{up}=\rho_1=1.20$ kg/m³, $\mu=1.81\times10^{-5}$ Pa·s, $p_{up}=101325$ Pa absolute and $\kappa=1.4$.
+Using the Design reference airflow as a preliminary sizing scenario:
 
-| Sizing case | $Q$ (m³/s) | Active pair | $\Delta p_n$ (Pa) |
+$$
+d_{max}=\sqrt{\frac{4(2.714)}{2\pi(14)}}
+=0.3513\ \mathrm{m}
+$$
+
+Therefore, a throat diameter of 340 mm is selected.
+
+The CFD free-delivery estimate of 1.343 m³/s leads to a maximum diameter of 247.1 mm. A second pair of 240 mm nozzles is therefore proposed.
+
+An additional 120 mm pair is considered for very low airflow rates to maintain a measurable differential pressure.
+
+#### 12.1.3.- Airflow calculation
+
+The pressure difference across the nozzle plate is measured using upstream and downstream pressure taps.
+
+According to UNE-EN ISO 5801:2019, Annex A.4 [17], for two identical chamber nozzles:
+
+$$
+q_m=\varepsilon C_d A_n
+\sqrt{2\rho_{up}\Delta p_n}
+$$
+
+$$
+A_n=2\frac{\pi d^2}{4}
+\qquad
+Q=\frac{q_m}{\rho_1}
+$$
+
+where $\varepsilon$ is the expansibility factor, $C_d$ is the discharge coefficient, $A_n$ is the total throat area and $\rho_1$ is the fan inlet air density.
+
+The coefficients are calculated using Equations A.3 and A.4 of ISO 5801.
+
+For preliminary sizing, $\rho_{up}=\rho_1=1.20$ kg/m³, $\mu=1.81\times10^{-5}$ Pa·s, $p_{up}=101325$ Pa and $\kappa=1.4$ are assumed.
+
+| Operating condition | Q (m³/s) | Nozzle configuration | Δpₙ (Pa) |
 |:--|--:|:--:|--:|
 | Design + 20% | 3.257 | 2 × Ø340 mm | 198.24 |
-| Design | 2.714 | 2 × Ø340 mm | 137.86 |
+| Design reference | 2.714 | 2 × Ø340 mm | 137.86 |
 | CFD free delivery | 1.343 | 2 × Ø240 mm | 136.58 |
 | Highest simulated efficiency | 0.872 | 2 × Ø240 mm | 57.91 |
-| CFD low flow | 0.426 | 2 × Ø240 mm | 14.01 |
-| CFD very low flow | 0.091 | 2 × Ø120 mm | 10.46 |
+| CFD low airflow | 0.426 | 2 × Ø240 mm | 14.01 |
+| CFD very low airflow | 0.091 | 2 × Ø120 mm | 10.46 |
 
-*Table X. Estimated pressure differences across the nozzle plate.*
+*Table X. Estimated nozzle differential pressures.*
 
-The optional Ø120 mm pair extends the provisional 10–200 Pa measurement target to very low flows. Each pair requires calibration and the installation must be verified before testing [24, §§A.4.1 and 9.3.3].
+The proposed configurations provide a preliminary differential pressure range of approximately 10–200 Pa.
 
+The actual free-delivery condition must be verified experimentally. Nozzle calibration and installation verification are required according to UNE-EN ISO 5801:2019/A1:2025 [24].
 
 
 ## X.- References
