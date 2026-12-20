@@ -1488,6 +1488,54 @@ Two existing test facilities are considered:
 
 The proposed test bench combines these concepts with the multiple-nozzle measurement system described in ANSI/AMCA 210-25, Figure 15 [16], and the instrumentation selected in Section 12.
 
+### 14.2.- Test bench dimensions
+
+The proposed test bench follows configuration A-02 of UNE-EN ISO 5801:2019 [17, Fig. 27].
+
+The rectangular inlet chamber has internal dimensions of 5.40 × 2.40 × 1.70 m.
+
+Its cross-sectional area and hydraulic diameter are:
+
+$$
+A_3=b_3h_3=4.08\ \mathrm{m^2}
+$$
+
+$$
+D_3=\frac{2b_3h_3}{b_3+h_3}=1.990\ \mathrm{m}
+$$
+
+The main geometrical requirements are evaluated according to Sections 9.4, 10.3, 11.1 and Annex A.4 of ISO 5801 [17, 24].
+
+| Parameter | Minimum requirement | Selected value |
+|:--|:--:|:--:|
+| Chamber width-to-height ratio | 0.667–1.500 | 1.412 |
+| Chamber entrance to first screen | 597 mm | 630 mm |
+| Upstream screens to nozzle plate | 995 mm | 1,250 mm |
+| Nozzle centre spacing | 1,020 mm | 1,200 mm |
+| Nozzle centre to nearest wall | 510 mm | 600 mm |
+| Nozzle exit to downstream screens [16] | 850 mm | 886 mm |
+| Final screen to pressure plane 3 | 398 mm | 550 mm |
+| Pressure plane 3 to first obstruction | 597 mm | 650 mm |
+| Auxiliary straight duct | 1,600 mm | 1,650 mm |
+
+*Table X. Geometrical verification of the test bench.*
+
+The chamber cross-section satisfies the area and chamber-side requirements for circular fan inlet diameters up to 850 mm. The actual fan mounting dimensions must be verified before construction.
+
+Two identical elliptical-entry nozzles operate simultaneously, using interchangeable pairs of 340, 240 and 120 mm.
+
+An 800 mm diameter auxiliary duct incorporates a honeycomb flow straightener with a cell width of 60 mm and a length of 360 mm. Two groups of three settling screens are installed inside the chamber [16, 17].
+
+![Test bench CAD assembly](images/Experimentation/Test_bench_CAD.png)
+
+*Figure X. Proposed inlet-chamber test bench.*
+
+A variable-speed auxiliary fan and a damper regulate airflow while maintaining the tested fan speed at approximately 1,445 rpm.
+
+The auxiliary fan must overcome the system pressure losses at the maximum design airflow of 3.257 m³/s.
+
+Airtightness, airflow uniformity and nozzle calibration must be verified before testing [17, 24].
+
 ## X.- References
 
 [1] UPC. P1 — Preparing the course. Advanced Fluid Dynamic Design.
