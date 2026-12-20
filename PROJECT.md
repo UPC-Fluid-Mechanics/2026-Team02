@@ -1408,11 +1408,11 @@ https://www.furness.com/media/FCO560_English.pdf
 [19] Keller Pressure. PD-41X — Differential pressure transmitters.
 https://keller-pressure.com/en/products/pressure-transmitters/differential-pressure-transmitters/series-pd-41x
 
-[20] TC Direct. Type T mineral-insulated thermocouple, reference 405-388.
-https://www.tcdirect.es/
+[20] Testo. Type T air probe, 0603 1793.
+https://www.testo.com/en-UK/robust-air-probe-tc-type-t/p/0603-1793
 
-[21] TC Direct. Four-channel temperature data logger, reference 753-652.
-https://www.tcdirect.es/
+[21] Testo. Testo 735-2 multi-channel thermometer, 0563 7352. Technical data, pp. 2 and 5.
+https://static.testo.com/image/upload/HQ/testo-735-data-sheet
 
 [22] HIOKI. GENNECT ONE SF4000 — Data acquisition software.
 https://www.hioki.com/
