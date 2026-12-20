@@ -1127,168 +1127,69 @@ For these reasons, the CFD results are used as an engineering comparison and as 
 
 The progressive C2–C5 study nevertheless provides three useful levels of verification: the isolated section identifies mesh and near-wall sensitivity, the periodic cascade reproduces the designed outlet flow angle with good agreement, and the complete rotor provides the three-dimensional flow field and numerical performance characteristic required for Release 2.
 
-## 12.- Experimentation: measurement of magnitudes and data acquisition (E1)
+## 12.- Experimentation: relevant variables and measurement methodology
 
-The objective of the experimental study is to characterize the aerodynamic performance of the axial fan and compare the results with Design and CFD under equivalent geometrical and operating conditions.
+The objective of the experimental study is to characterize the aerodynamic performance of the axial fan through the determination of its pressure, power and efficiency curves as a function of airflow.
 
-The reference parameters are obtained from Sections 1–3 and 10.5. The commercial SODECA STEP model is used as a geometric and visual reference.
+The proposed methodology is based on UNE-EN ISO 5801:2019 and its amendment [17, 24]. Specific jet fan thrust testing, covered by ISO 13350 [15], is outside the scope of this study.
+
+The main reference parameters are obtained from the Design calculations (Sections 1–3 and 10.5).
 
 | Parameter | Symbol | Reference value |
 |:--|:--:|--:|
+| Reference airflow | $Q_{ref}$ | 2.714 m³/s |
 | Rotational speed | $n$ | 1,445 rpm |
-| Reference airflow | $Q$ | 9,770 m³/h (2.714 m³/s) |
 | Rotor diameter | $D_t$ | 494 mm |
-| Hub diameter | $D_h$ | 130.5 mm |
 | Outlet diameter | $D_{out}$ | 514 mm |
-| Number of blades | $Z$ | 6 |
-| Reference air density | $\rho$ | 1.20 kg/m³ |
-| Outlet air velocity | $v_{jet}$ | 13.09 m/s |
-| Reference thrust | $F$ | 40.55 N |
-| Theoretical net pressure rise | $\Delta p_{0,net}$ | 106.85 Pa |
+| Air density | $\rho$ | 1.20 kg/m³ |
+| Estimated net pressure rise | $\Delta p_{0,net}$ | 106.85 Pa |
 | Nominal motor rating | $P_{nom}$ | 1.30 kW |
 
-*Table 14. Reference fan parameters.*
+*Table X. Reference operating and geometrical parameters.*
 
-The following quantities are required for the proposed experimental characterization:
+The reference airflow is used for preliminary test bench sizing. The lower airflow values obtained from CFD (Section 11.6) are also considered when defining the measurement ranges.
 
-| Quantity | Measurement method | Purpose |
-|:--|:--|:--|
-| Airflow, $Q$ | Nozzle bank and differential-pressure sensor | Operating point |
-| Static and total pressure, $p_{fs}$ and $p_f$ | Pressure measurements and calculations | Performance curves |
-| Rotational speed, $n$ | Optical tachometer | Speed verification |
-| Air temperature, $T$ | Thermocouple and data logger | Air density |
-| Atmospheric pressure, $p_a$ | Barometer | Air density |
-| Relative humidity, $RH$ | Hygrometer | Air density |
-| Electrical input power, $P_{el}$ | Three-phase power analyser | Power consumption |
+The available commercial STEP model is used as a visual reference.
 
-*Table 15. Experimental quantities and measurement methods.*
+![Fan airflow direction](images/Experimentation/SODECA_airflow.png)
 
-At low pressure rise, the air power and overall electrical-input efficiency can be estimated as:
+*Figure X. Fan cross-section and airflow direction.*
 
-$$
-P_{air}\approx Qp_f
-$$
+### Experimental variables
 
-$$
-\eta_{el}=\frac{P_{air}}{P_{el}}
-$$
+The following quantities are required to determine the fan performance curves.
 
-Direct shaft torque measurement is not included because the motor is integrated into the fan assembly.
+| Quantity | Symbol | Unit | Determination |
+|:--|:--:|:--:|:--|
+| Nozzle differential pressure | $\Delta p_n$ | Pa | Measured |
+| Chamber pressure relative to ambient | $p_c$ | Pa | Measured |
+| Atmospheric pressure | $p_a$ | Pa | Measured |
+| Air temperature | $T$ | K | Measured |
+| Relative humidity | $RH$ | % | Measured |
+| Rotational speed | $n$ | rpm | Measured |
+| Electrical input power | $P_{el}$ | W | Measured |
+| Air density | $\rho$ | kg/m³ | Calculated |
+| Volume flow rate | $Q$ | m³/s | Calculated |
+| Fan pressure | $p_f$ | Pa | Calculated |
+| Fan static pressure | $p_{fs}$ | Pa | Calculated |
+| Aerodynamic power | $P_u$ | W | Calculated |
+| Overall efficiency | $\eta_{el}$ | % | Calculated |
 
-The theoretical pressure rise and nominal motor rating must not be interpreted as measured experimental values. Direct thrust measurement is not included in the proposed test bench.
+*Table X. Measured and calculated quantities.*
 
-The proposed test chamber is connected to the upstream end of the fan.
-
-![SODECA airflow](images/Experimentation/SODECA_airflow.png)
-
-*Figure 6. Fan cross-section and airflow direction.*
-
-
-### 12.1.- Flow measurement
-
-The airflow measurement system is selected considering the reference flow rate of 2.714 m³/s and the low pressure rise of the axial fan.
-
-| Flow measurement device | Characteristics |
-|:--|:--|
-| ISA 1932 nozzle | Standard duct-mounted nozzle |
-| Long-radius nozzle | Smooth contraction inside a duct |
-| Bellmouth inlet | Rounded free-air inlet |
-| Multiple elliptical-entry nozzles | Parallel nozzles installed in a chamber |
-
-*Table 16. Flow measurement device comparison.*
-
-Two identical elliptical-entry nozzles installed in parallel are selected because of their suitability for chamber configurations and relatively low pressure losses, according to ISO 5801, Annex A [17].
-
-#### 12.1.1.- Nozzle sizing
-
-As a complementary design criterion, ANSI/AMCA 210-25 [16] establishes a minimum nozzle discharge velocity of 14 m/s at free delivery.
-
-Using the reference airflow as a preliminary estimate of free-delivery airflow, the maximum throat diameter is:
+Under the expected low-pressure and low-Mach-number conditions, the aerodynamic power and overall efficiency are estimated as:
 
 $$
-d_{max}=\sqrt{\frac{4Q_{ref}}{N_n\pi v_{min}}}
-=\sqrt{\frac{4(2.7139)}{2\pi(14)}}
-=0.3513\ \mathrm{m}
-$$
-
-Therefore, two nozzles with a nominal throat diameter of 340 mm are selected.
-
-$$
-A_n=2\frac{\pi(0.340)^2}{4}
-=0.18158\ \mathrm{m^2}
+P_u \approx Qp_f
 $$
 
 $$
-v_n=\frac{Q_{ref}}{A_n}
-=\frac{2.7139}{0.18158}
-=14.95\ \mathrm{m/s}
+\eta_{el}=\frac{P_u}{P_{el}}
 $$
 
-The selected diameter satisfies the preliminary velocity criterion, which must be verified during commissioning.
+Electrical input power corresponds exclusively to the tested fan motor. Auxiliary equipment is excluded.
 
-#### 12.1.2.- Nozzle geometry
-
-The nozzle profile follows Figure A.3(b) of UNE-EN ISO 5801:2019 [17], consisting of an axisymmetric elliptical inlet followed by a cylindrical throat without pressure taps.
-
-| Parameter | Criterion | Value |
-|:--|:--:|--:|
-| Throat diameter | $d$ | 340 mm |
-| Ellipse axial semi-axis | $d$ | 340 mm |
-| Ellipse radial semi-axis | $0.667d$ | 226.78 mm |
-| Nominal inlet diameter | $2.334d$ | 793.56 mm |
-| Cylindrical throat length | $0.6d$ | 204 mm |
-| Nominal total length | $1.6d$ | 544 mm |
-| Throat length tolerance | $\pm0.005d$ | ±1.70 mm |
-| Maximum surface waviness | $0.001d$ | 0.34 mm |
-| Proposed material | — | Machined aluminium |
-
-*Table 17. Nozzle geometry.*
-
-![Elliptical-entry nozzle](images/Experimentation/nozzle_cross_section.png)
-
-*Figure 7. Nozzle geometry based on ISO 5801, Figure A.3(b).*
-
-The nozzle outlet must have a square, sharp edge without burrs. Manufacturing tolerances and surface roughness must satisfy Annex A.4.2 and its 2025 amendment [24].
-
-#### 12.1.3.- Airflow and differential pressure
-
-For multiple nozzles, the mass flow rate is calculated according to ISO 5801, Annex A.4.3:
-
-$$
-q_m=\varepsilon C_d A_n
-\sqrt{2\rho_{up}\Delta p_n}
-$$
-
-The discharge coefficient for $L/d=0.6$ and a chamber configuration is:
-
-$$
-C_d=0.9986-\frac{7.006}{\sqrt{Re_d}}
-+\frac{134.6}{Re_d}
-$$
-
-where:
-
-$$
-Re_d=0.95\varepsilon d
-\frac{\sqrt{2\rho_{up}\Delta p_n}}{\mu}
-$$
-
-The expansibility factor $\varepsilon$ is calculated using Equation A.4 of ISO 5801.
-
-The estimated pressure differences are obtained using $\rho_{up}=1.20$ kg/m³, $\mu=1.81\times10^{-5}$ Pa·s and an upstream absolute pressure of 101,325 Pa.
-
-| Reference airflow (%) | Airflow (m³/s) | $C_d$ | $\Delta p_n$ (Pa) |
-|--:|--:|--:|--:|
-| 30 | 0.814 | 0.9776 | 12.62 |
-| 50 | 1.357 | 0.9821 | 34.75 |
-| 100 | 2.714 | 0.9867 | 137.86 |
-| 120 | 3.257 | 0.9877 | 198.24 |
-
-*Table 18. Estimated nozzle differential pressures.*
-
-These airflow values are sizing scenarios, not measured operating points. The fan inlet volume flow rate will be obtained from the mass flow rate and the corresponding inlet air density.
-
-Both nozzles must operate simultaneously and symmetrically. According to ISO 5801/A1:2025 [24], the nozzle bank must be calibrated and its installation verified before experimental testing.
+Since shaft torque is not measured, the overall electrical-input efficiency differs from the rotor aerodynamic efficiency calculated in CFD.
 
 
 
