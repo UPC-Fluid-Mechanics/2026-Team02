@@ -1383,7 +1383,7 @@ The experimental measurements are collected using Ethernet communication, USB da
 
 *Table X. Data acquisition and recording methods.*
 
-![Data acquisition system](images/Experimentation/data_acquisition_system.png)
+![Data acquisition system](images/Experimentation/data_acquisition_systems.png)
 
 *Figure X. Proposed data acquisition architecture.*
 
