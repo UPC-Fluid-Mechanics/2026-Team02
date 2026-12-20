@@ -776,7 +776,7 @@ The following table identifies the corresponding design parameters and reference
 |:--|:--|:--|
 | 2D isolated airfoil (C2) | Sections 10.3.3 and 10.3.4 — S06 | Chord = 41 mm; Re = 76,227; angle of attack = 4.277°; CL = 0.817596; CD = 0.025210; CL/CD = 32.431 |
 | 2D cascade (C3) | Sections 10.1, 10.3.3 and 10.5 — S06 | Chord = 41 mm; pitch = 174.068 mm; stagger angle = 54.974°; inlet flow angle = 60.686°; outlet flow angle = 57.685°; diffusion factor = 0.29; total-pressure loss = 5.368 Pa |
-| Complete 3D axial fan (C4) | Sections 10.3.3, 10.3.5 and 10.5 — S01 to S10 | Rotor diameter = 494 mm; hub diameter = 130.5 mm; 6 blades; rotational speed = 1445 rpm; reference airflow = 9770 m³/h; estimated net pressure rise = 106.852 Pa; area-based aerodynamic pressure ratio = 95.266% |
+| Complete 3D axial fan (C4) | Sections 10.1, 10.3.1, 10.3.3 and 10.5 — S01 to S10 | Rotor diameter = 494 mm; hub diameter = 130.5 mm; 6 blades; rotational speed = 1445 rpm; reference airflow = 9770 m³/h; estimated net pressure rise = 106.852 Pa; area-based aerodynamic pressure ratio = 95.266% |
 
 All CFD comparisons must be performed under equivalent geometrical and operating conditions, using consistent pressure and velocity definitions.
 
