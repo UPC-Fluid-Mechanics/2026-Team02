@@ -700,7 +700,7 @@ D3 and D4 results are linearly interpolated at the arithmetic mean and RMS radii
 
 At the arithmetic mean radius, the chord changes from 57.5 to 38.0 mm, the mean flow angle from 55.086° to 58.607° and the stagger from 53° to 54.004°.
 
-These interpolated results supersede the preliminary D2 geometry;
+These interpolated results supersede the preliminary D2 geometry.
 
 ### 10.5.- Overall expected performance (D3 and D4)
 
@@ -766,7 +766,7 @@ $$
 
 The exact pressure-work integral is $2\pi\int r c_x\Delta p_0\,dr$. The area-based ratio of 95.266% is not measured fan efficiency; leakage, 3D flow and mechanical/electrical losses are excluded.
 
-### 10.7.- Reference parameters for CFD validation
+### 10.6.- Reference parameters for CFD validation
 
 The theoretical results obtained in the Design phase are used as reference values for the three CFD configurations: isolated 2D airfoil, 2D cascade and complete 3D axial fan.
 
@@ -786,7 +786,7 @@ The theoretical results constitute numerical reference values and must not be in
 
 The numerical study was developed progressively from a two-dimensional isolated airfoil to a periodic blade cascade and, finally, to the complete three-dimensional rotor. The objective was to compare the aerodynamic behaviour predicted by CFD with the theoretical results obtained in the Design phase while progressively incorporating the effects of blade interaction, radial geometry, tip clearance and three-dimensional flow.
 
-The three CFD configurations are linked to the final Design parameters defined in Section 10.7:
+The three CFD configurations are linked to the final Design parameters defined in Section 10.6:
 
 - **C2 - isolated airfoil:** section S06 of the final blade design.
 - **C3 - periodic cascade:** section S06 with the final pitch, stagger angle and inlet velocity triangle.
@@ -854,8 +854,8 @@ The main parameters were:
 | Chord | 41 mm |
 | Blade pitch | 174.068 mm |
 | Stagger angle | 54.974º |
-| Inlet axial velocity ($c_{x,1}$) | 14.123 m/s |
-| Inlet tangential velocity ($c_{y,1}$) | 25.153 m/s |
+| Inlet relative axial velocity $w_{x,1}$ | 14.123 m/s |
+| Inlet relative tangential velocity $w_{y,1}$ | 25.153 m/s |
 | Inlet relative-flow angle ($\beta_1$) | $60.686^\circ$ |
 | Nominal incidence | $5.711^\circ$ |
 | Design outlet angle ($\beta_2$) | $57.685^\circ$ |
@@ -878,7 +878,12 @@ These values lie mainly below the classical log-law range used for wall function
 The main outlet results were:
 
 $$
-\Delta p_{0,\text{CFD}}\approx4.21\ \mathrm{Pa}, \qquad \beta_{2,\text{CFD}}\approx57.81^\circ.
+\Delta p_{0,\text{loss,CFD}}
+=
+p_{0,1}-p_{0,2}
+\approx4.21\ \mathrm{Pa},
+\qquad
+\beta_{2,\text{CFD}}\approx57.81^\circ.
 $$
 
 The comparison with Design is:
@@ -886,7 +891,7 @@ The comparison with Design is:
 | Quantity | Design | CFD | Difference |
 | :--- | :---: | :---: | :---: |
 | Outlet relative-flow angle ($\beta_2$) | $57.685^\circ$ | $57.81^\circ$ | $+0.12^\circ$ |
-| Total-pressure loss | 5.368 Pa | 4.215 Pa | $-21.5\%$ |
+| Total-pressure loss, $\Delta p_{0,\text{loss}}$ | 5.368 Pa | 4.215 Pa | $-21.5\%$ |
 
 The outlet flow angle agrees closely with the theoretical velocity triangle. The total-pressure loss shows a larger difference and is more sensitive to turbulence modelling, wall treatment and the method used to average the outlet quantities. SimScale Area average values were used; therefore, the result is not equivalent to a mass-flow-weighted average.
 
@@ -914,13 +919,31 @@ The computational fluid domain consists of a large upstream plenum, a rounded co
 
 Figure 8. Fluid domain used for the complete three-dimensional rotor simulation.
 
-A cylindrical rotating region surrounding the rotor was defined using the Multiple Reference Frame approach. The rotor axis corresponds to the global $x$ direction and the prescribed angular velocity is:
+A cylindrical rotating region surrounding the rotor was defined using the Multiple Reference Frame (MRF) approach. The rotor axis corresponds to the global $x$ direction.
+
+The CFD simulations were performed at a rotational-speed magnitude of:
 
 $$
-N=1445\ \mathrm{rpm} \qquad \left(\omega = \boxed{151.32\ \mathrm{rad/s}}\right).
+N=1450\ \mathrm{rpm},
 $$
 
-The MRF rotation direction was selected so that the resulting fan flow is directed from the upstream plenum towards the downstream duct, defined as the positive $x$ direction.
+which corresponds to:
+
+$$
+|\omega|=\frac{2\pi N}{60}
+=\boxed{151.84\ \mathrm{rad/s}}.
+$$
+
+The Design reference speed is 1445 rpm. Therefore, the CFD rotational speed differs from the theoretical reference by only:
+
+$$
+\frac{1450-1445}{1445}\times100
+=\boxed{0.35%}.
+$$
+
+This difference is considered negligible for the present comparison.
+
+In SimScale, the MRF rotation was applied in the negative $x$ direction according to the adopted global-axis convention. This rotation direction produces the intended airflow from the upstream plenum towards the downstream duct, defined as the positive $x$ direction.
 
 The final physical and numerical configuration was:
 
@@ -931,13 +954,13 @@ The final physical and numerical configuration was:
 | Turbulence model | $k-\omega$ SST |
 | Wall treatment | Wall function |
 | Rotor modelling | MRF rotating zone |
-| Rotational speed | 1445 rpm |
+| Rotational speed | 1450 rpm |
 | Inlet | Total gauge pressure ($p_{0,1}=0\ \mathrm{Pa}$) |
 | Outlet | Prescribed static gauge pressure |
 | Solid surfaces | No-slip walls |
 | Simulation length | 1000 iterations |
 
-The use of pressure boundary conditions makes the airflow an output of the simulation rather than an imposed input. At the free-delivery condition, both the inlet total gauge pressure and outlet static gauge pressure are set to zero.
+The use of pressure boundary conditions makes the airflow an output of the simulation rather than an imposed input. At the free-delivery condition, the inlet total gauge pressure and the outlet static gauge pressure are both set to zero.
 
 ## 11.4 Mesh, convergence and near-wall treatment
 
@@ -955,7 +978,7 @@ Automatic boundary-layer generation produced prism elements at the walls.
 
 Figure 9. Fineness 4 mesh used for the complete rotor simulation.
 
-Most mesh-quality indicators were within usable limits, although a small number of highly non-orthogonal tetrahedra remained. The maximum tetrahedral non-orthogonality was approximately $89^\circ$, with 87 tetrahedra above $88^\circ$. The minimum scaled Jacobian was approximately 0.0047. These local low-quality cells are retained as a limitation of the three-dimensional model.
+The mesh was considered suitable for the present engineering-level CFD study. No formal grid-independence study was performed for the complete three-dimensional rotor, and the mesh resolution is therefore retained as a limitation of the model.
 
 Convergence was evaluated using residuals together with the rotor torque and outlet-area monitors. The residual history for the free-delivery simulation is shown below.
 
@@ -997,7 +1020,7 @@ The velocity-magnitude field shows the acceleration associated with the contract
 
 Figure 13. Velocity magnitude on an axial cutting plane at the free-delivery operating point.
 
-A transverse plane downstream of the rotor was coloured using the (y)-component of velocity. The positive and negative regions across the section show that a tangential velocity component remains in the wake.
+The $y$-component of velocity was visualised in a transverse view of the rotor/downstream region. The positive and negative regions across the section indicate the presence of a tangential velocity component in the flow.
 
 <img width="1000" alt="Tangential velocity component downstream of the rotor" src="images/CFD/Release2/C5_swirl_velocityY_p0.png" />
 
@@ -1039,7 +1062,9 @@ $$
 The mechanical power transferred at the rotor was evaluated from:
 
 $$
-P_m=|M_x|\omega.
+P_m=|M_x|\omega,
+\qquad
+|\omega|=151.84\ \mathrm{rad/s}.
 $$
 
 Finally, the aerodynamic efficiency was estimated as:
@@ -1053,12 +1078,12 @@ The resulting operating points are:
 
 | $p_2$ (Pa) | $Q$ (m³/s) | $Q$ (m³/h) | $\Delta p_0$ (Pa) | $M_x$ (N·m) | $P_m$ (W) | $\eta$ |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | 1.343 | 4,835 | 34.75 | 2.305 | 348.7 | 13.4% |
-| 50 | 0.872 | 3,139 | 71.14 | 2.733 | 413.6 | 15.0% |
-| 100 | 0.426 | 1,535 | 116.18 | 3.349 | 506.8 | 9.8% |
-| 150 | 0.091 | 329 | 154.88 | 3.846 | 582.0 | 2.4% |
-| 200 | 0 | 0 | 200.00 | 3.977 | 601.7 | — |
-| 250 | 0 | 0 | 250.00 | 4.365 | 660.5 | — |
+| 0 | 1.343 | 4,835 | 34.75 | 2.305 | 350.0 | 13.3% |
+| 50 | 0.872 | 3,139 | 71.14 | 2.733 | 415.0 | 14.9% |
+| 100 | 0.426 | 1,535 | 116.18 | 3.349 | 508.5 | 9.7% |
+| 150 | 0.091 | 329 | 154.88 | 3.846 | 584.0 | 2.4% |
+| 200 | 0 | 0 | 200.00 | 3.977 | 603.9 | — |
+| 250 | 0 | 0 | 250.00 | 4.365 | 662.8 | — |
 
 The total-pressure characteristic for the useful operating branch is shown below.
 
@@ -1087,7 +1112,7 @@ Q\approx0.872\ \mathrm{m^3/s},
 \qquad
 \Delta p_0\approx71.1\ \mathrm{Pa},
 \qquad
-\eta\approx15.0\%.
+\eta\approx14.9\%.
 $$
 
 This point is the highest-efficiency **discrete simulated operating point**, but it should not be interpreted as the exact fan BEP because only a limited number of pressure conditions were simulated.
@@ -1104,7 +1129,9 @@ Q_{\text{design}} \approx 2.714\ \mathrm{m^3/s} \quad (9,770\ \mathrm{m^3/h}),
 \Delta p_{0,\text{design}} \approx 106.85\ \mathrm{Pa}.
 $$
 
-The three-dimensional CFD curve does not reach this airflow. At free delivery, the calculated flow rate is:
+The three-dimensional CFD curve does not reach this airflow. Consequently, this comparison must be interpreted as a comparison with the Design reference point rather than as a point-to-point validation under identical operating conditions.
+
+At free delivery, the calculated flow rate is:
 
 $$
 Q_{\text{CFD},p_2=0} \approx 1.343\ \mathrm{m^3/s},
