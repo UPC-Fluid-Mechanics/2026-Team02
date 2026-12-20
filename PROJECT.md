@@ -912,7 +912,7 @@ The computational fluid domain consists of a large upstream plenum, a rounded co
 
 <img width="1000" alt="Three-dimensional CFD fluid domain used for the complete rotor simulation" src="images/CFD/Release2/C4_fluid_domain.png" />
 
-Figure X. Fluid domain used for the complete three-dimensional rotor simulation.
+Figure 8. Fluid domain used for the complete three-dimensional rotor simulation.
 
 A cylindrical rotating region surrounding the rotor was defined using the Multiple Reference Frame approach. The rotor axis corresponds to the global $x$ direction and the prescribed angular velocity is:
 
@@ -953,7 +953,7 @@ Automatic boundary-layer generation produced prism elements at the walls.
 
 <img width="1000" alt="Fineness 4 mesh around the complete rotor" src="images/CFD/Release2/C4_mesh_rotor_F4.png" />
 
-Figure X. Fineness 4 mesh used for the complete rotor simulation.
+Figure 9. Fineness 4 mesh used for the complete rotor simulation.
 
 Most mesh-quality indicators were within usable limits, although a small number of highly non-orthogonal tetrahedra remained. The maximum tetrahedral non-orthogonality was approximately $89^\circ$, with 87 tetrahedra above $88^\circ$. The minimum scaled Jacobian was approximately 0.0047. These local low-quality cells are retained as a limitation of the three-dimensional model.
 
@@ -961,7 +961,7 @@ Convergence was evaluated using residuals together with the rotor torque and out
 
 <img width="1000" alt="Residual history of the free-delivery complete-rotor simulation" src="images/CFD/Release2/C4_p0_residuals.png" />
 
-Figure X. Residual evolution for the (p_2=0) Pa operating point.
+Figure 10. Residual evolution for the (p_2=0) Pa operating point.
 
 Although the residuals do not reach machine-level convergence, the monitored physical quantities become approximately stationary over the final iterations. Using the final 100 iterations of the free-delivery run:
 
@@ -975,7 +975,7 @@ The $y^+$ field was also inspected on the rotor surfaces.
 
 <img width="1000" alt="Y-plus distribution on the rotor at the free-delivery point" src="images/CFD/Release2/C5_yplus_rotor_p0.png" />
 
-Figure X. (y^+) distribution on the complete rotor at free delivery.
+Figure 11. (y^+) distribution on the complete rotor at free delivery.
 
 The distribution is heterogeneous. Most blade surfaces remain in the lower and intermediate part of the plotted range, with locally higher values near blade edges and the root region. No generalised region with $y^+>300$ was observed. However, parts of the blades fall below the preferred log-law range for a pure wall-function treatment.
 
@@ -989,19 +989,19 @@ The axial static-pressure field shows the pressure redistribution in the vicinit
 
 <img width="1000" alt="Static-pressure field on an axial plane at free delivery" src="images/CFD/Release2/C5_pressure_axial_p0.png" />
 
-Figure X. Static-pressure distribution on an axial cutting plane at the free-delivery operating point.
+Figure 12. Static-pressure distribution on an axial cutting plane at the free-delivery operating point.
 
 The velocity-magnitude field shows the acceleration associated with the contraction and the non-uniform flow immediately downstream of the rotor.
 
 <img width="1000" alt="Velocity magnitude on an axial plane at free delivery" src="images/CFD/Release2/C5_velocityMagnitude_axial_p0.png" />
 
-Figure X. Velocity magnitude on an axial cutting plane at the free-delivery operating point.
+Figure 13. Velocity magnitude on an axial cutting plane at the free-delivery operating point.
 
 A transverse plane downstream of the rotor was coloured using the (y)-component of velocity. The positive and negative regions across the section show that a tangential velocity component remains in the wake.
 
 <img width="1000" alt="Tangential velocity component downstream of the rotor" src="images/CFD/Release2/C5_swirl_velocityY_p0.png" />
 
-Figure X. Downstream (y)-velocity component showing residual swirl at the free-delivery operating point.
+Figure 14. Downstream (y)-velocity component showing residual swirl at the free-delivery operating point.
 
 This residual swirl represents kinetic energy that is not directly converted into static pressure in the present configuration.
 
@@ -1064,7 +1064,7 @@ The total-pressure characteristic for the useful operating branch is shown below
 
 <img width="1000" alt="CFD total-pressure characteristic versus airflow" src="images/CFD/Release2/C5_dp0_vs_Q.png" />
 
-Figure X. CFD total-pressure rise as a function of airflow.
+Figure 15. CFD total-pressure rise as a function of airflow.
 
 As the imposed system resistance increases, the volume flow rate decreases and the total pressure rise increases, which is the expected qualitative behaviour of an axial fan characteristic.
 
@@ -1072,13 +1072,13 @@ The corresponding mechanical power is:
 
 <img width="1000" alt="CFD rotor mechanical power versus airflow" src="images/CFD/Release2/C5_Pm_vs_Q.png" />
 
-Figure X. Rotor mechanical power as a function of airflow.
+Figure 16. Rotor mechanical power as a function of airflow.
 
 The calculated aerodynamic efficiency is:
 
 <img width="1000" alt="CFD aerodynamic efficiency versus airflow" src="images/CFD/Release2/C5_eta_vs_Q.png" />
 
-Figure X. CFD aerodynamic efficiency as a function of airflow.
+Figure 17. CFD aerodynamic efficiency as a function of airflow.
 
 Among the simulated points, the highest calculated efficiency occurs for the $p_2=50\ \mathrm{Pa}$ case:
 
