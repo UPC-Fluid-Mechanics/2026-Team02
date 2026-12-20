@@ -1201,7 +1201,7 @@ Unlike ISA 1932 and long-radius nozzles, which are installed in ducts, multiple 
 
 The nozzle geometry is based on Figure A.3(b) of UNE-EN ISO 5801:2019 [17], corresponding to elliptical-entry nozzles without throat pressure taps.
 
-![ISO elliptical-entry nozzle](images/Experimentation/ISO5801_Nozzle.webp)
+![ISO elliptical-entry nozzle](images/Experimentation/ISO5801_Nozzle.png)
 
 *Figure X. Standard nozzle geometry [17, Fig. A.3(b), p. 95].*
 
