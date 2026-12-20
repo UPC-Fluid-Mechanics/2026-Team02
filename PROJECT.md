@@ -1536,6 +1536,36 @@ The auxiliary fan must overcome the system pressure losses at the maximum design
 
 Airtightness, airflow uniformity and nozzle calibration must be verified before testing [17, 24].
 
+### 14.3.- Instrumentation location and connections
+
+Three static pressure measurement stations are defined according to ISO 5801, Sections 9.4.1 and 12.8, and Annex A [17].
+
+| Station | Position x (mm) | Function |
+|:--:|--:|:--|
+| P7 | 2162 | Upstream nozzle pressure |
+| P5 | 2248 | Downstream nozzle pressure |
+| P3 | 4500 | Fan inlet chamber pressure |
+
+*Table X. Pressure measurement stations.*
+
+Each station consists of four flush-mounted Ø3 mm static pressure taps, located at the centre of each chamber wall and connected through equal-length tubes to a common manifold.
+
+The two TEC DG-1000 instruments measure:
+
+- Channel A, DG-1000 No. 1: $\Delta p_n=p_7-p_5$.
+- Channel B, DG-1000 No. 1: $p_c=p_3-p_a$.
+- Channel A, DG-1000 No. 2: $p_{up,g}=p_7-p_a$.
+
+The pressure gauges are installed at the chamber centreline height (850 mm).
+
+![Test bench instrumentation](images/Experimentation/Test_bench_instrumentation.png)
+
+*Figure X. Instrument locations and pneumatic connections.*
+
+The two Type T temperature probes are positioned at the chamber centreline at x = 1700 mm and x = 5150 mm, using sealed supports and compatible extension cables connected to the Testo 735-2.
+
+The Vaisala system measures ambient conditions near the air intake. Rotational speed is measured through safe optical access using the Testo 465, while the HIOKI PW3337 measures the electrical input power of the test fan, excluding auxiliary equipment.
+
 ## X.- References
 
 [1] UPC. P1 — Preparing the course. Advanced Fluid Dynamic Design.
