@@ -1008,6 +1008,113 @@ The proposed test chamber is connected to the upstream end of the fan.
 *Figure 6. Fan cross-section and airflow direction.*
 
 
+### 12.1.- Flow measurement
+
+The airflow measurement system is selected considering the reference flow rate of 2.714 m³/s and the low pressure rise of the axial fan.
+
+| Flow measurement device | Characteristics |
+|:--|:--|
+| ISA 1932 nozzle | Standard duct-mounted nozzle |
+| Long-radius nozzle | Smooth contraction inside a duct |
+| Bellmouth inlet | Rounded free-air inlet |
+| Multiple elliptical-entry nozzles | Parallel nozzles installed in a chamber |
+
+*Table 16. Flow measurement device comparison.*
+
+Two identical elliptical-entry nozzles installed in parallel are selected because of their suitability for chamber configurations and relatively low pressure losses, according to ISO 5801, Annex A [17].
+
+#### 12.1.1.- Nozzle sizing
+
+As a complementary design criterion, ANSI/AMCA 210-25 [16] establishes a minimum nozzle discharge velocity of 14 m/s at free delivery.
+
+Using the reference airflow as a preliminary estimate of free-delivery airflow, the maximum throat diameter is:
+
+$$
+d_{max}=\sqrt{\frac{4Q_{ref}}{N_n\pi v_{min}}}
+=\sqrt{\frac{4(2.7139)}{2\pi(14)}}
+=0.3513\ \mathrm{m}
+$$
+
+Therefore, two nozzles with a nominal throat diameter of 340 mm are selected.
+
+$$
+A_n=2\frac{\pi(0.340)^2}{4}
+=0.18158\ \mathrm{m^2}
+$$
+
+$$
+v_n=\frac{Q_{ref}}{A_n}
+=\frac{2.7139}{0.18158}
+=14.95\ \mathrm{m/s}
+$$
+
+The selected diameter satisfies the preliminary velocity criterion, which must be verified during commissioning.
+
+#### 12.1.2.- Nozzle geometry
+
+The nozzle profile follows Figure A.3(b) of UNE-EN ISO 5801:2019 [17], consisting of an axisymmetric elliptical inlet followed by a cylindrical throat without pressure taps.
+
+| Parameter | Criterion | Value |
+|:--|:--:|--:|
+| Throat diameter | $d$ | 340 mm |
+| Ellipse axial semi-axis | $d$ | 340 mm |
+| Ellipse radial semi-axis | $0.667d$ | 226.78 mm |
+| Nominal inlet diameter | $2.334d$ | 793.56 mm |
+| Cylindrical throat length | $0.6d$ | 204 mm |
+| Nominal total length | $1.6d$ | 544 mm |
+| Throat length tolerance | $\pm0.005d$ | ±1.70 mm |
+| Maximum surface waviness | $0.001d$ | 0.34 mm |
+| Proposed material | — | Machined aluminium |
+
+*Table 17. Nozzle geometry.*
+
+![Elliptical-entry nozzle](images/Experimentation/nozzle_cross_section.png)
+
+*Figure 7. Nozzle geometry based on ISO 5801, Figure A.3(b).*
+
+The nozzle outlet must have a square, sharp edge without burrs. Manufacturing tolerances and surface roughness must satisfy Annex A.4.2 and its 2025 amendment [24].
+
+#### 12.1.3.- Airflow and differential pressure
+
+For multiple nozzles, the mass flow rate is calculated according to ISO 5801, Annex A.4.3:
+
+$$
+q_m=\varepsilon C_d A_n
+\sqrt{2\rho_{up}\Delta p_n}
+$$
+
+The discharge coefficient for $L/d=0.6$ and a chamber configuration is:
+
+$$
+C_d=0.9986-\frac{7.006}{\sqrt{Re_d}}
++\frac{134.6}{Re_d}
+$$
+
+where:
+
+$$
+Re_d=0.95\varepsilon d
+\frac{\sqrt{2\rho_{up}\Delta p_n}}{\mu}
+$$
+
+The expansibility factor $\varepsilon$ is calculated using Equation A.4 of ISO 5801.
+
+The estimated pressure differences are obtained using $\rho_{up}=1.20$ kg/m³, $\mu=1.81\times10^{-5}$ Pa·s and an upstream absolute pressure of 101,325 Pa.
+
+| Reference airflow (%) | Airflow (m³/s) | $C_d$ | $\Delta p_n$ (Pa) |
+|--:|--:|--:|--:|
+| 30 | 0.814 | 0.9776 | 12.62 |
+| 50 | 1.357 | 0.9821 | 34.75 |
+| 100 | 2.714 | 0.9867 | 137.86 |
+| 120 | 3.257 | 0.9877 | 198.24 |
+
+*Table 18. Estimated nozzle differential pressures.*
+
+These airflow values are sizing scenarios, not measured operating points. The fan inlet volume flow rate will be obtained from the mass flow rate and the corresponding inlet air density.
+
+Both nozzles must operate simultaneously and symmetrically. According to ISO 5801/A1:2025 [24], the nozzle bank must be calibrated and its installation verified before experimental testing.
+
+
 
 
 ## X.- References
