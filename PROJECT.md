@@ -1653,3 +1653,6 @@ https://www.energyconservatory.com/product/dg-1000-digital-pressure-and-flow-gau
 
 [31] The Energy Conservatory. TECLOG 4 — Data logging software.
 https://www.energyconservatory.com/downloads/teclog/
+
+[X] Systemair. MUB 100 630EC Multibox — Product card, reference 230507.
+https://docs.planning.org.uk/20250813/237/SZL6CAQEI9800/bfveolt5ehg90w6e.pdf
