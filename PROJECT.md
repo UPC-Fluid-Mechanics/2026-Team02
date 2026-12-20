@@ -1154,7 +1154,7 @@ For these reasons, the CFD results are used as an engineering comparison and as 
 
 The progressive C2–C5 study nevertheless provides three useful levels of verification: the isolated section identifies mesh and near-wall sensitivity, the periodic cascade reproduces the designed outlet flow angle with good agreement, and the complete rotor provides the three-dimensional flow field and numerical performance characteristic required for Release 2.
 
-## 12.- Experimentation: relevant variables and measurement methodology
+## 12.- Experimentation: relevant variables and measurement methodology (E1)
 
 The objective of the experimental study is to characterize the aerodynamic performance of the axial fan through the determination of its pressure, power and efficiency curves as a function of airflow.
 
@@ -1393,7 +1393,7 @@ Three separate runs per operating point are proposed to evaluate repeatability. 
 
 The measurements are associated using timestamps, operating points and nozzle configurations. Data are exported or converted to CSV files and processed using Python to calculate fan performance curves and measurement uncertainties.
 
-## 13.- Identification and propagation of measurement uncertainties
+## 13.- Identification and propagation of measurement uncertainties (E2)
 
 The uncertainty analysis follows the GUM methodology [28] and UNE-EN ISO 5801:2019/A1:2025 [24].
 
