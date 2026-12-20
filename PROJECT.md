@@ -1191,6 +1191,48 @@ Electrical input power corresponds exclusively to the tested fan motor. Auxiliar
 
 Since shaft torque is not measured, the overall electrical-input efficiency differs from the rotor aerodynamic efficiency calculated in CFD.
 
+### 12.1.- Flow measurement
+
+We selected elliptical-entry nozzles for the inlet chamber because they have relatively low pressure losses and are less sensitive to inlet turbulence [17, Annex A.2]. An ISA 1932 or long-radius nozzle would require a duct, while a bellmouth inlet would draw air directly from open space [11, 17].
+
+#### 12.1.1.- Nozzle geometry and sizing
+
+The chamber uses one interchangeable pair of identical, diametrically opposed nozzles at a time. Both are open during performance tests. Each nozzle has a quarter-elliptical inlet with semi-axes $d$ and $0.667d$, followed by a cylindrical throat of diameter $d$ and length $0.6d$. Pressure taps are located in the chamber on either side of the nozzle plate [17, Fig. A.3(b)].
+
+<p align="center">
+  <img src="images/Experimentation/Nozzle.webp" width="46%" alt="SolidWorks model of the 340 mm nozzle">
+  <img src="images/Experimentation/Nozzle_Airflow.webp" width="40%" alt="Nozzle section in mm. Flow enters the wide end and exits through the 340 mm throat.">
+</p>
+
+*Figure X. Ø340 mm nozzle and airflow direction. Team CAD based on [17].*
+
+For two nozzles, the total throat area is $A_n=\pi d^2/2$. At the design flow of 2.714 m³/s, two Ø340 mm nozzles give $Q/A_n=14.95$ m/s. At the CFD free-delivery estimate of 1.343 m³/s, the same pair gives only 7.40 m/s. A Ø240 mm pair gives 14.84 m/s at this lower flow.
+
+The AMCA criterion of 14 m/s applies at free delivery ($p_{fs}=0$) [16, §5.3.2]. The actual free-delivery flow must be verified.
+
+#### 12.1.2.- Flow calculation
+
+The measured pressure difference is $\Delta p_n=p_{up}-p_{down}$. For identical nozzles [17, Eqs. A.2–A.4],
+
+$$
+q_m=\varepsilon C_d A_n\sqrt{2\rho_{up}\Delta p_n},
+\qquad Q=\frac{q_m}{\rho_1}.
+$$
+
+Here $\varepsilon$ is the expansibility factor, $C_d$ the discharge coefficient and $\rho_1$ the fan inlet density. For sizing, we used $\rho_{up}=\rho_1=1.20$ kg/m³, $\mu=1.81\times10^{-5}$ Pa·s, $p_{up}=101325$ Pa absolute and $\kappa=1.4$.
+
+| Sizing case | $Q$ (m³/s) | Active pair | $\Delta p_n$ (Pa) |
+|:--|--:|:--:|--:|
+| Design + 20% | 3.257 | 2 × Ø340 mm | 198.24 |
+| Design | 2.714 | 2 × Ø340 mm | 137.86 |
+| CFD free delivery | 1.343 | 2 × Ø240 mm | 136.58 |
+| Highest simulated efficiency | 0.872 | 2 × Ø240 mm | 57.91 |
+| CFD low flow | 0.426 | 2 × Ø240 mm | 14.01 |
+| CFD very low flow | 0.091 | 2 × Ø120 mm | 10.46 |
+
+*Table X. Estimated pressure differences across the nozzle plate.*
+
+The optional Ø120 mm pair extends the provisional 10–200 Pa measurement target to very low flows. Each pair requires calibration and the installation must be verified before testing [24, §§A.4.1 and 9.3.3].
 
 
 
