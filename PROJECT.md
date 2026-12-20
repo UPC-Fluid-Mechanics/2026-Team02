@@ -1395,46 +1395,42 @@ The measurements are associated using timestamps, operating points and nozzle co
 
 ## 13.- Identification and propagation of measurement uncertainties
 
-The uncertainty analysis follows the GUM methodology [28] and the requirements of UNE-EN ISO 5801:2019/A1:2025 [24].
+The uncertainty analysis follows the GUM methodology [28] and UNE-EN ISO 5801:2019/A1:2025 [24].
 
-Two operating points are considered: the Design reference airflow (2.714 m³/s) and the highest-efficiency CFD operating point (0.872 m³/s). The experimental BEP has not yet been determined.
+Two operating points are considered: the Design reference airflow (2.714 m³/s) and the highest-efficiency CFD operating point (0.872 m³/s). The experimental BEP remains unknown.
 
 ### Measurement errors
 
-Manufacturer accuracy limits are converted into standard uncertainties using a rectangular distribution:
-
-$$
-u(x)=\frac{a}{\sqrt{3}}
-$$
-
-where $a$ is the maximum specified error. Expanded calibration uncertainties are divided by their coverage factor.
-
-| Quantity | Instrument or source | Error or uncertainty contribution |
+| Quantity | Source | Accuracy or uncertainty contribution |
 |:--|:--|:--|
-| $\Delta p_n$, $p_c$, $p_{up,g}$ | TEC DG-1000 [30] | ±(0.4% of reading + 0.045 Pa), resolution 0.1 Pa |
+| $\Delta p_n$, $p_c$, $p_{up,g}$ | TEC DG-1000 [30] | ±(0.4% reading + 0.045 Pa), resolution 0.1 Pa |
 | $T_n$, $T_1$ | Testo air probes [20] | ±0.2 K |
 | Temperature recording | Testo 735-2 [21] | ±0.4 K |
-| $T_a$ | Vaisala HMP1 [12] | ±0.2 K; calibration uncertainty ±0.1 K |
-| $RH$ | Vaisala HMP1 [12] | ±1 percentage point; calibration uncertainty ±1 percentage point |
+| $T_a$ | Vaisala HMP1 [12] | ±0.2 K; calibration ±0.1 K |
+| $RH$ | Vaisala HMP1 [12] | ±1 percentage point; calibration ±1 percentage point |
 | $p_a$ | Vaisala Indigo520 [23] | ±15 Pa; annual stability ±10 Pa |
-| $n$ | Testo 465 [13] | ±(0.02% of reading + 1 digit) |
-| $P_{el}$ | HIOKI PW3337 [14] | Basic accuracy and power factor contribution |
+| $n$ | Testo 465 [13] | ±(0.02% reading + 1 digit) |
+| $P_{el}$ | HIOKI PW3337 [14] | ±(0.1% reading + 0.05% FS), plus power factor allowance of 0.1% FS |
 | $C_d$ | ISO 5801, Annex A.4.5 [17] | ±1.2% |
-| $A_n$ | ISO 5801, Table 12 [24] | 0.2% maximum expanded uncertainty |
-| $A_2$ | ISO 5801, Table 12 [24] | 0.5% maximum expanded uncertainty |
+| $A_n$ | ISO 5801, Table 12 [24] | 0.2% expanded uncertainty target |
+| $A_2$ | ISO 5801, Table 12 [24] | 0.5% expanded uncertainty target |
 
 *Table X. Measurement uncertainty sources.*
 
 ### Uncertainty propagation
 
-The uncertainty of each calculated quantity is obtained by propagating the independent input uncertainty contributions:
+Manufacturer error limits are converted into standard uncertainties assuming rectangular distributions:
+
+$$
+u(x)=\frac{a}{\sqrt{3}}
+$$
+
+The combined and expanded relative uncertainties are calculated as:
 
 $$
 u_c(y)=\sqrt{\sum_i
 \left(\frac{\partial y}{\partial x_i}u(x_i)\right)^2}
 $$
-
-The expanded relative uncertainty is:
 
 $$
 U_r(y)=\frac{2u_c(y)}{|y|}\cdot100
@@ -1442,50 +1438,31 @@ $$
 
 Shared measurement errors are propagated as common contributions.
 
-For the preliminary calculation, laboratory reference conditions of 23 °C, 101325 Pa and 50% relative humidity are considered. Air density is calculated according to ISO 5801, Section 12.9.
+Reference laboratory conditions of 23 °C, 101325 Pa and 50% relative humidity are assumed.
 
-The nozzle differential pressures are 136.05 Pa and 57.16 Pa for the Design and CFD operating points, respectively.
+The estimated pressure values $(\Delta p_n,p_c,p_{up,g})$ are $(136.05,-5.44,130.60)$ Pa for Design and $(57.16,-60.64,-3.48)$ Pa for CFD, neglecting additional chamber losses and pressure corrections.
 
-For an inlet chamber with free fan discharge, neglecting chamber pressure corrections in this preliminary calculation:
-
-$$
-p_{fd}=\frac{q_m^2}{2\rho_2 A_2^2}
-$$
-
-$$
-p_f\approx p_{fd}-p_c
-$$
-
-$$
-P_u\approx Qp_f
-\qquad
-\eta_{el}=\frac{P_u}{P_{el}}
-$$
-
-The electrical power uncertainty is evaluated using a provisional 6 kW full-scale range in the three-phase two-wattmeter configuration. The actual voltage, current range and power factor must be verified before testing.
-
-The Design electrical power estimate is 558.88 W (Section 3). For the CFD point, 416.10 W is used only as a conservative sensitivity scenario based on the simulated rotor power, not as measured electrical consumption.
+Electrical power is evaluated using a provisional 6 kW full-scale range. The Design power estimate is 558.88 W, while 416.10 W is used for CFD as a sensitivity scenario based on simulated rotor power.
 
 ### Results
 
-| Quantity | Design $U_r$ | CFD $U_r$ | ISO limit |
+| Quantity | Design | CFD | ISO limit |
 |:--|--:|--:|--:|
 | Volume flow rate | 1.25% | 1.25% | 2.0% |
 | Fan dynamic pressure | 2.68% | 2.69% | 4.0% |
 | Fan pressure | 2.55% | 0.62% | 1.4% |
+| Fan static pressure | 1.77% | 0.56% | — |
 | Aerodynamic power | 3.73% | 1.70% | 2.5% |
 | Electrical input power | 1.97% | 2.61% | 2.0%* |
 | Overall electrical efficiency | 4.22% | 3.12% | — |
 
-*Table X. Preliminary expanded uncertainty and ISO limits.*
+*Table X. Estimated expanded relative uncertainties.*
 
-\* The ISO consumed-power measurement limit is adopted as a target for electrical power measurement.
+*The consumed-power limit is adopted as an electrical measurement target.*
 
-The limits are obtained from Tables 12 and 13 of UNE-EN ISO 5801:2019/A1:2025 [24]. The rotor efficiency limit is not directly applicable to overall electrical efficiency.
+ISO limits are obtained from Tables 12 and 13 of UNE-EN ISO 5801:2019/A1:2025 [24].
 
-The preliminary analysis identifies the nozzle discharge coefficient as a major uncertainty contribution at the Design operating point. Nozzle calibration, appropriate electrical measurement ranges and verification of chamber pressure corrections are necessary to achieve the required accuracy.
-
-Final uncertainties must include experimental repeatability, leakage and calibration results. Compliance cannot be confirmed until these contributions have been evaluated.
+Nozzle calibration and appropriate electrical measurement ranges are required to improve the estimated uncertainties. Final compliance must be verified experimentally, including repeatability, leakage and chamber pressure corrections.
 
 ## X.- References
 
