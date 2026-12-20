@@ -1488,83 +1488,127 @@ Two existing test facilities are considered:
 
 The proposed test bench combines these concepts with the multiple-nozzle measurement system described in ANSI/AMCA 210-25, Figure 15 [16], and the instrumentation selected in Section 12.
 
-### 14.2.- Test bench dimensions
+### 14.2.- Test bench design and dimensions
 
-The proposed test bench follows configuration A-02 of UNE-EN ISO 5801:2019 [17, Fig. 27].
+The proposed test bench follows the A-02 configuration of UNE-EN ISO 5801:2019 [17, 24], with an inlet chamber, multiple measuring nozzles and free fan discharge.
 
-The rectangular inlet chamber has internal dimensions of 5.40 × 2.40 × 1.70 m.
+#### 14.2.1.- Main dimensions
 
-Its cross-sectional area and hydraulic diameter are:
+| Component | Selected dimensions |
+|:--|:--|
+| Inlet chamber (length × width × height) | 5,400 × 2,400 × 1,700 mm |
+| Supply duct diameter | 800 mm |
+| Straight duct length | 1,650 mm |
+| Flow straightener length | 360 mm |
+| Interchangeable nozzle pairs | Ø120, Ø240 and Ø340 mm |
+| Nozzle centre-to-centre distance | 1,200 mm |
+| Flow-conditioning screens | Two groups of three screens |
+
+*Table X. Main test bench dimensions.*
+
+The chamber cross-sectional area and hydraulic diameter are:
 
 $$
-A_3=b_3h_3=4.08\ \mathrm{m^2}
+A_3=2.40\cdot1.70=4.08\ \mathrm{m^2}
 $$
 
 $$
-D_3=\frac{2b_3h_3}{b_3+h_3}=1.990\ \mathrm{m}
+D_{h3}=\frac{2(2.40)(1.70)}{2.40+1.70}=1.99\ \mathrm{m}
 $$
 
-The main geometrical requirements are evaluated according to Sections 9.4, 10.3, 11.1 and Annex A.4 of ISO 5801 [17, 24].
+The main geometrical requirements are evaluated using Sections 9.4.1 and 9.4.2 and Annex A.4 of ISO 5801 [17, 24].
 
-| Parameter | Minimum requirement | Selected value |
+| Parameter | ISO requirement | Proposed design |
 |:--|:--:|:--:|
-| Chamber width-to-height ratio | 0.667–1.500 | 1.412 |
-| Chamber entrance to first screen | 597 mm | 630 mm |
-| Upstream screens to nozzle plate | 995 mm | 1,250 mm |
-| Nozzle centre spacing | 1,020 mm | 1,200 mm |
-| Nozzle centre to nearest wall | 510 mm | 600 mm |
-| Nozzle exit to downstream screens [16] | 850 mm | 886 mm |
-| Final screen to pressure plane 3 | 398 mm | 550 mm |
-| Pressure plane 3 to first obstruction | 597 mm | 650 mm |
-| Auxiliary straight duct | 1,600 mm | 1,650 mm |
+| Chamber aspect ratio | 0.667–1.5 | 1.412 |
+| Chamber-to-inlet area ratio | ≥ 5 | 17.5 |
+| Minimum chamber transverse dimension | ≥ 1,090 mm | 1,700 mm |
+| Nozzle centre-to-centre distance | ≥ 1,020 mm | 1,200 mm |
+| Nozzle centre-to-wall distance | ≥ 510 mm | 600 mm |
+| Upstream screens to nozzle plate | ≥ 995 mm | 1,250 mm |
+| Nozzle outlet to downstream screens | ≥ 680 mm | 886 mm |
+| Final screen to pressure plane P3 | ≥ 398 mm | 550 mm |
+| Pressure plane P3 to fan mounting plane | ≥ 597 mm | 900 mm |
 
-*Table X. Geometrical verification of the test bench.*
+*Table X. Geometrical verification according to ISO 5801.*
 
-The chamber cross-section satisfies the area and chamber-side requirements for circular fan inlet diameters up to 850 mm. The actual fan mounting dimensions must be verified before construction.
+A provisional inlet opening of 545 mm is used for the mounting verification. The final adapter must match the actual fan inlet dimensions.
 
-Two identical elliptical-entry nozzles operate simultaneously, using interchangeable pairs of 340, 240 and 120 mm.
+![Dimensioned test bench](images/Experimentation/Test_bench_dimensions_REV_C.png)
 
-An 800 mm diameter auxiliary duct incorporates a honeycomb flow straightener with a cell width of 60 mm and a length of 360 mm. Two groups of three settling screens are installed inside the chamber [16, 17].
+*Figure X. Proposed test bench dimensions.*
 
-![Test bench CAD assembly](images/Experimentation/Test_bench_CAD.png)
+The tested fan is mounted through a sealed removable adapter and independent supports. Its outlet remains unobstructed. The available commercial STEP model is used as a visual reference.
 
-*Figure X. Proposed inlet-chamber test bench.*
+#### 14.2.2.- Auxiliary fan and airflow regulation
 
-A variable-speed auxiliary fan and a damper regulate airflow while maintaining the tested fan speed at approximately 1,445 rpm.
+The maximum preliminary airflow is defined by applying a 20% margin to the Design reference airflow:
 
-The auxiliary fan must overcome the system pressure losses at the maximum design airflow of 3.257 m³/s.
+$$
+Q_{max}=1.2Q_{ref}=3.257\ \mathrm{m^3/s}
+$$
 
-Airtightness, airflow uniformity and nozzle calibration must be verified before testing [17, 24].
+The maximum estimated nozzle differential pressure is 198.24 Pa. A preliminary static pressure target of 500 Pa is adopted for auxiliary fan sizing, allowing for additional test bench losses.
+
+The Systemair MUB 100 630EC Multibox [X] is preliminarily selected.
+
+| Parameter | Manufacturer's data |
+|:--|:--:|
+| Maximum airflow | 4.972 m³/s |
+| Documented operating point | 3.00 m³/s at 300 Pa |
+| Nominal operating point | 2.7344 m³/s at 686 Pa |
+| Nominal electrical power | 3.17 kW |
+| Speed control | 0–10 V |
+
+*Table X. Auxiliary fan characteristics.*
+
+Different operating points are obtained by adjusting the auxiliary fan speed and the regulating damper while maintaining the tested fan at approximately 1,445 rpm.
+
+The final auxiliary fan selection depends on the actual test bench resistance. Experimental verification is required before operation.
 
 ### 14.3.- Instrumentation location and connections
 
-Three static pressure measurement stations are defined according to ISO 5801, Sections 9.4.1 and 12.8, and Annex A [17].
+Three static pressure measurement stations are located inside the chamber. The longitudinal coordinate is measured from the upstream chamber wall.
 
-| Station | Position x (mm) | Function |
-|:--:|--:|:--|
-| P7 | 2162 | Upstream nozzle pressure |
-| P5 | 2248 | Downstream nozzle pressure |
-| P3 | 4500 | Fan inlet chamber pressure |
+| Station | Axial position | Measurement |
+|:--|--:|:--|
+| P7 | 2,162 mm | Upstream nozzle pressure |
+| P5 | 2,248 mm | Downstream nozzle pressure |
+| P3 | 4,500 mm | Fan inlet chamber pressure |
+| T7 | 1,700 mm | Upstream nozzle temperature |
+| T3 | 5,150 mm | Fan inlet air temperature |
 
-*Table X. Pressure measurement stations.*
+*Table X. Measurement station locations.*
 
-Each station consists of four flush-mounted Ø3 mm static pressure taps, located at the centre of each chamber wall and connected through equal-length tubes to a common manifold.
+Each pressure station incorporates four flush wall tappings located at the centre of the chamber walls. Equal-length pneumatic tubes connect the tappings to a common manifold, following Section 12.8 of ISO 5801 [17].
 
-The two TEC DG-1000 instruments measure:
+The pressure tappings around the nozzle plate are positioned 38 mm upstream and downstream of its respective faces, according to Figure A.2 [17].
 
-- Channel A, DG-1000 No. 1: $\Delta p_n=p_7-p_5$.
-- Channel B, DG-1000 No. 1: $p_c=p_3-p_a$.
-- Channel A, DG-1000 No. 2: $p_{up,g}=p_7-p_a$.
+| Instrument | Connection | Measured variable |
+|:--|:--|:--|
+| DG-1000 nº 1 — Channel A | P7 (+), P5 (−) | $\Delta p_n$ |
+| DG-1000 nº 1 — Channel B | P3 (+), atmosphere (−) | $p_c$ |
+| DG-1000 nº 2 — Channel A | P7 (+), atmosphere (−) | $p_{up,g}$ |
+| Testo 735-2 | Temperature probes at T7 and T3 | $T_n$, $T_1$ |
+| Vaisala Indigo520 + HMP1 | Ambient air | $p_a$, $RH$, $T_a$ |
+| Testo 465 | Optical measurement of the rotating shaft | $n$ |
+| HIOKI PW3337 | Tested fan electrical supply | $P_{el}$ |
 
-The pressure gauges are installed at the chamber centreline height (850 mm).
+*Table X. Instrument connections and measured variables.*
 
-![Test bench instrumentation](images/Experimentation/Test_bench_instrumentation.png)
+The pressure gauges are referenced to the chamber centre height. Temperature probes are positioned to obtain representative air temperatures according to Section 12.6 [17].
 
-*Figure X. Instrument locations and pneumatic connections.*
+![Instrumented test bench](images/Experimentation/Test_bench_instrumentation_overview.png)
 
-The two Type T temperature probes are positioned at the chamber centreline at x = 1700 mm and x = 5150 mm, using sealed supports and compatible extension cables connected to the Testo 735-2.
+*Figure X. Instrumented test bench.*
 
-The Vaisala system measures ambient conditions near the air intake. Rotational speed is measured through safe optical access using the Testo 465, while the HIOKI PW3337 measures the electrical input power of the test fan, excluding auxiliary equipment.
+![Pressure and temperature connections](images/Experimentation/Test_bench_pressure_connections.png)
+
+*Figure X. Instrumentation and measurement connections.*
+
+The instruments communicate with the computer through the data acquisition system described in Section 12.5.
+
+The CAD model represents the proposed installation. Final mounting, instrument accessibility, airtightness, nozzle calibration and flow uniformity must be verified before testing, as described in Section 15.
 
 ## X.- References
 
