@@ -1342,7 +1342,31 @@ We selected Type T air probes for their accuracy at room temperature. The Testo 
 
 Once both readings are stable, we will log them every second and transfer the data to a computer via USB [21].
 
+### 12.4.- Complementary instrumentation
 
+A second TEC DG-1000 is proposed to measure the gauge pressure upstream of the nozzles, $p_{up,g}$, allowing the upstream absolute pressure to be calculated:
+
+$$
+p_{up,abs}=p_a+p_{up,g}
+$$
+
+| Instrument | Qty. | Measured variable | Range | Manufacturer's stated accuracy |
+|:--|:--:|:--|:--|:--|
+| TEC DG-1000 [30] | 1 additional | Upstream gauge pressure | ±2,500 Pa | ±(0.4% of reading + 0.045 Pa), under Section 12.2 conditions |
+| Vaisala Indigo520 with barometric module [23] | 1 | Atmospheric pressure | 500–1,100 hPa | ±0.15 hPa |
+| Vaisala HMP1 [12] | 1 | Ambient humidity and temperature | 0–100% RH; −40 to 60 °C | ±1.0% RH (0–90% RH); ±0.2 °C, both at 23 °C |
+| Testo 465 [13] | 1 | Rotational speed | 1–99,999 rpm | ±(0.02% of reading + 1 digit) |
+| HIOKI PW3337 [14] | 1 | Active electrical input power | Up to 1,000 V and 65 A | At 45–66 Hz: ±(0.10% of reading + 0.05% FS) below 50% FS; ±0.15% of reading from 50% FS |
+
+*Table X. Complementary measuring instruments.*
+
+![Complementary instrumentation](images/Experimentation/Complementary_instrumentation.png)
+
+*Figure X. Complementary instrumentation [12–14, 23].*
+
+Atmospheric conditions are recorded to calculate air density. The tachometer verifies the rotational speed at every operating point. Only the active electrical power supplied to the test fan is included in the efficiency calculation.
+
+The selected electrical ranges, calibration and complete measurement uncertainty must be verified before testing, according to ISO 5801, Sections 12.3, 12.4, 12.7 and 12.8 [17].
 
 ## X.- References
 
