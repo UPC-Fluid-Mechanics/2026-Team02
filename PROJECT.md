@@ -1300,6 +1300,29 @@ The proposed configurations provide a preliminary differential pressure range of
 
 The actual free-delivery condition must be verified experimentally. Nozzle calibration and installation verification are required according to UNE-EN ISO 5801:2019/A1:2025 [24].
 
+### 12.2.- Pressure measurement
+
+We propose one **TEC DG-1000** digital micromanometer with two independent channels [30]. The lowest estimated nozzle pressure drop is 10.46 Pa with the optional Ø120 mm pair. At this point, the 1.4% limit on expanded uncertainty corresponds to 0.146 Pa [17, Annex A.4.4 and A.2] [24, Table 12].
+
+| Instrument | Range (Pa) | At 10.46 Pa | At 137.86 Pa |
+|:--|--:|--:|--:|
+| WIKA A2G-500 [10] | ±250 | ±1.25 Pa | ±1.25 Pa |
+| KELLER PD-41X [19] | 0–3,000 | ±3.00 Pa | ±3.00 Pa |
+| TEC DG-1000 [30] | ±2,500 | ±0.087 Pa | ±0.596 Pa |
+
+*Table X. Instrument accuracy at low and design flow.*
+
+The DG-1000 values assume 20–25 °C, 5 s averages and a four-month calibration interval [30]. Section 13 will assess the uncertainty of the complete measurement.
+
+- **Channel B** measures $\Delta p_n=p_{up}-p_{down}$ across the nozzle plate to calculate airflow.
+- **Channel A** measures $p_{\mathrm{ch},g}=p_{\mathrm{ch}}-p_a$ at plane 3 relative to room air to calculate fan pressure.
+
+![Nozzle and chamber pressure connections](images/Experimentation/Pressure_connections.png)
+
+*Figure X. Pressure connections for the inlet chamber.*
+
+Use four flush wall taps with equal-length tubes at each station [17, §12.8]. Check for leaks, zero the gauge before each series and recheck zero afterwards. Record both channels in Pa using TECLOG4 [31].
+
 
 ## X.- References
 
