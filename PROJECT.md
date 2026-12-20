@@ -1425,6 +1425,7 @@ $$
 u(x)=\frac{a}{\sqrt{3}}
 $$
 
+Expanded calibration uncertainties are divided by their corresponding coverage factors.
 The combined and expanded relative uncertainties are calculated as:
 
 $$
