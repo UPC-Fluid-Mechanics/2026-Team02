@@ -1337,24 +1337,7 @@ We selected Type T air probes for their accuracy at room temperature. The Testo 
 
 Once both readings are stable, we will log them every second and transfer the data to a computer via USB [21].
 
-### 12.3.- Air temperature measurement and recording
 
-To calculate the air densities in Section 12.1, we need the air temperature upstream of the nozzles ($T_n$) and at the fan inlet ($T_1$).
-
-We selected Type T air probes for their accuracy at room temperature. The Testo 735-2 can record both channels at the same time [20, 21].
-
-| Instrument | Qty. | Specifications at 20–25 °C |
-|:--|:--:|:--|
-| Testo 0603 1793 air probe [20] | 2 | ±0.2 °C accuracy, 25 s response time ($t_{99}$) |
-| Testo 735-2 thermometer [21] | 1 | ±(0.3 °C + 1 digit), 0.1 °C resolution |
-
-*Table X. Temperature measurement equipment.*
-
-![Type T air probe and Testo 735-2 thermometer](images/Experimentation/Testo_0603_1793_735_2.png)
-
-*Figure X. Air probe and recording thermometer [20, 21].*
-
-Once both readings are stable, we will log them every second and transfer the data to a computer via USB [21].
 
 ## X.- References
 
