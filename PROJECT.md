@@ -1369,6 +1369,30 @@ Atmospheric conditions are recorded to calculate air density. The tachometer ver
 
 The selected electrical ranges, calibration and complete measurement uncertainty must be verified before testing, according to ISO 5801, Sections 12.3, 12.4, 12.7 and 12.8 [17].
 
+### 12.5.- Data acquisition and recording
+
+The experimental measurements are collected using Ethernet communication, USB data transfer and manual recording.
+
+| Instrument | Recorded variables | Data acquisition | Recording interval |
+|:--|:--|:--|:--:|
+| TEC DG-1000 (2 units) [30] | $\Delta p_n$, $p_{up,g}$, $p_c$ | Ethernet / TECLOG4 | 5 s averages |
+| Testo 735-2 [21] | $T_n$, $T_1$ | Internal memory / USB | 1 s |
+| Vaisala Indigo520 + HMP1 [12, 23] | $p_a$, $RH$, $T_a$ | Ethernet / Internal logging | 5 s |
+| Testo 465 [13] | $n$ | Manual | At least 3 readings per run |
+| HIOKI PW3337 [14, 22] | $P_{el}$ | Ethernet / GENNECT One | 1 s |
+
+*Table X. Data acquisition and recording methods.*
+
+![Data acquisition system](images/Experimentation/data_acquisition_system.png)
+
+*Figure X. Proposed data acquisition architecture.*
+
+According to ISO 5801, Sections 7.3–7.5 [17], measurements are recorded after reaching stable operating conditions, with a minimum observation period of 60 s per run.
+
+Three separate runs per operating point are proposed to evaluate repeatability. Pressure readings are averaged over 5 s according to the accuracy conditions specified in Section 12.2.
+
+The measurements are associated using timestamps, operating points and nozzle configurations. Data are exported or converted to CSV files and processed using Python to calculate fan performance curves and measurement uncertainties.
+
 ## X.- References
 
 [1] UPC. P1 — Preparing the course. Advanced Fluid Dynamic Design.
