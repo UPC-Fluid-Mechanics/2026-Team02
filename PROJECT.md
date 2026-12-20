@@ -1201,9 +1201,7 @@ Unlike ISA 1932 and long-radius nozzles, which are installed in ducts, multiple 
 
 The nozzle geometry is based on Figure A.3(b) of UNE-EN ISO 5801:2019 [17], corresponding to elliptical-entry nozzles without throat pressure taps.
 
-<p align="center">
-  <img src="images/Experimentation/ISO5801_Nozzle.webp" width="350" alt="Standard elliptical-entry nozzle">
-</p>
+![ISO elliptical-entry nozzle](images/Experimentation/ISO5801_Nozzle.webp)
 
 *Figure X. Standard nozzle geometry [17, Fig. A.3(b), p. 95].*
 
@@ -1211,9 +1209,7 @@ The inlet profile is defined by a quarter ellipse with semi-axes $d$ and $0.667d
 
 For a throat diameter of 340 mm, the nominal inlet diameter is 793.56 mm and the total length is 544 mm.
 
-<p align="center">
-  <img src="images/Experimentation/Nozzle_340.webp" width="850" alt="Nozzle geometry and SolidWorks model">
-</p>
+![Nozzle geometry and 3D model](images/Experimentation/Nozzle_340.png)
 
 *Figure X. Nozzle dimensions and SolidWorks model.*
 
