@@ -655,6 +655,11 @@ $$
 
 All ten sections converge (maximum residual $2.82\times10^{-10}$; maximum angle correction 0.173686°, S03). The final S06 incidence is 4.277118°, 0.0685° below the earlier isolated-airfoil CFD setting.
 
+![Section_6-Corrected_airflow](images/Design/Section_6-Corrected_airflow.png)
+![Lift_Curve_NACA65](images/Design/Lift_Curve_NACA65.png)
+![Drag_Curve_NACA65](images/Design/Drag_Curve_NACA65.png)
+![Aerodynamic_Efficiency](images/Design/Aerodynamic_Efficiency.png)
+
 #### 10.3.4.- Verification of the final operating points
 
 The final operating points are screened using 201 angles from −5° to 15°. 
