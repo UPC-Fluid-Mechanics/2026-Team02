@@ -944,9 +944,9 @@ The use of pressure boundary conditions makes the airflow an output of the simul
 A Standard SimScale mesh with Fineness 4 was used for the complete rotor model. The final mesh contained:
 
 $$
-802,859\ \mathrm{elements},
+687.9k\ \mathrm{cells},
 \qquad
-209,068\ \mathrm{nodes}.
+184.3k\ \mathrm{nodes}.
 $$
 
 Automatic boundary-layer generation produced prism elements at the walls.
