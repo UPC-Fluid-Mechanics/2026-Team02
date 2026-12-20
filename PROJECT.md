@@ -1189,6 +1189,7 @@ The following quantities are required to determine the fan performance curves.
 | Quantity | Symbol | Unit | Determination |
 |:--|:--:|:--:|:--|
 | Nozzle differential pressure | $\Delta p_n$ | Pa | Measured |
+| Upstream nozzle gauge pressure | $p_{up,g}$ | Pa | Measured |
 | Chamber pressure relative to ambient | $p_c$ | Pa | Measured |
 | Atmospheric pressure | $p_a$ | Pa | Measured |
 | Air temperature | $T$ | K | Measured |
