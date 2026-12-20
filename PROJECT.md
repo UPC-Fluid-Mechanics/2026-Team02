@@ -878,12 +878,7 @@ These values lie mainly below the classical log-law range used for wall function
 The main outlet results were:
 
 $$
-\Delta p_{0,\text{loss,CFD}}
-=
-p_{0,1}-p_{0,2}
-\approx4.21\ \mathrm{Pa},
-\qquad
-\beta_{2,\text{CFD}}\approx57.81^\circ.
+\Delta p_{0,\text{loss,CFD}} = p_{0,1}-p_{0,2} \approx 4.21\ \mathrm{Pa}, \qquad \beta_{2,\text{CFD}} \approx 57.81^\circ.
 $$
 
 The comparison with Design is:
@@ -891,7 +886,7 @@ The comparison with Design is:
 | Quantity | Design | CFD | Difference |
 | :--- | :---: | :---: | :---: |
 | Outlet relative-flow angle ($\beta_2$) | $57.685^\circ$ | $57.81^\circ$ | $+0.12^\circ$ |
-| Total-pressure loss, $\Delta p_{0,\text{loss}}$ | 5.368 Pa | 4.215 Pa | $-21.5\%$ |
+| Total-pressure loss ($\Delta p_{0,\text{loss}}$) | 5.368 Pa | 4.215 Pa | −21.5% |
 
 The outlet flow angle agrees closely with the theoretical velocity triangle. The total-pressure loss shows a larger difference and is more sensitive to turbulence modelling, wall treatment and the method used to average the outlet quantities. SimScale Area average values were used; therefore, the result is not equivalent to a mass-flow-weighted average.
 
