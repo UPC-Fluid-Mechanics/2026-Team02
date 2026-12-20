@@ -8,7 +8,7 @@ The SODECA THT/IMP-C-UNI-50-2/4T-6 is a unidirectional axial jet fan with a nomi
 
 The manufacturer specifies the following assembly dimensions:
 
-![SODECA _THT;IMP-C-UNI-50-2;4T-6](images/Design/SODECA _THT;IMP-C-UNI-50-2;4T-6.png)
+![SODECA _THT;IMP-C-UNI-50-2;4T-6](images/Design/SODECA_THT;IMP-C-UNI-50-2;4T-6.png)
 
 *Figure 1. Dimensional drawing of the commercial SODECA fan. Source: SODECA, THT/IMP technical catalogue, page 5.* 
 
