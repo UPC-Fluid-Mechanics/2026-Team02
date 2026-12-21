@@ -1610,6 +1610,37 @@ The instruments communicate with the computer through the data acquisition syste
 
 The CAD model represents the proposed installation. Final mounting, instrument accessibility, airtightness, nozzle calibration and flow uniformity must be verified before testing, as described in Section 15.
 
+## 15.- User's Guide
+
+The following procedure is proposed to characterize the axial fan using the A-02 test bench, following UNE-EN ISO 5801:2019 and its amendment [17, 24].
+
+### Test preparation
+
+1. Verify the fan mounting, safety protections, electrical connections and chamber airtightness.
+2. Verify nozzle calibration, flow uniformity, instrument calibration and pressure gauge zero readings.
+3. Select the appropriate nozzle pair (Ø340, Ø240 or Ø120 mm) according to the expected airflow.
+4. Record the initial atmospheric conditions.
+
+### Testing procedure
+
+1. Operate the test fan close to its reference speed of 1,445 rpm.
+2. Adjust the auxiliary fan speed and regulating damper to obtain the desired operating point.
+3. Wait until stable operating conditions are reached.
+4. Record all measured variables for at least 60 seconds, following Section 12.5.
+5. Perform three runs at each operating point to evaluate repeatability.
+6. Repeat the procedure across the normal operating range, including additional points near the maximum efficiency.
+7. Safely stop the installation and export the recorded data to CSV files.
+
+### Data processing
+
+The experimental data will be processed using Python to calculate airflow, fan pressure, fan static pressure, electrical input power and overall efficiency.
+
+The resulting performance curves will include measurement uncertainty bars according to Section 13.
+
+Experimental results will be compared with the Design and CFD predictions where equivalent operating conditions and performance definitions are available.
+
+The proposed procedure requires physical validation of the test bench before ISO-compliant experimental results can be reported.
+
 ## X.- References
 
 [1] UPC. P1 — Preparing the course. Advanced Fluid Dynamic Design.
