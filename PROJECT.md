@@ -1040,7 +1040,7 @@ Convergence was evaluated using residuals together with the rotor torque and out
 
 <img width="1000" alt="Residual history of the free-delivery complete-rotor simulation" src="images/CFD/Release2/C4_p0_residuals.png" />
 
-*Figure 10. Residual evolution for the $p_2=0$ Pa operating point.*
+*Figure 10. Residual evolution for the p<sub>2</sub> = 0 Pa operating point.*
 
 Although the residuals do not reach machine-level convergence, the monitored physical quantities become approximately stationary over the final iterations. Using the final 100 iterations of the free-delivery run:
 
@@ -1054,7 +1054,7 @@ The $y^+$ field was also inspected on the rotor surfaces.
 
 <img width="1000" alt="Y-plus distribution on the rotor at the free-delivery point" src="images/CFD/Release2/C5_yplus_rotor_p0.png" />
 
-*Figure 11. $y^+$ distribution on the complete rotor at free delivery.*
+*Figure 11. y<sup>+</sup> distribution on the complete rotor at free delivery.*
 
 The distribution is heterogeneous. Most blade surfaces remain in the lower and intermediate part of the plotted range, with locally higher values near blade edges and the root region. No generalised region with $y^+>300$ was observed. However, parts of the blades fall below the preferred log-law range for a pure wall-function treatment.
 
@@ -1080,7 +1080,7 @@ The $y$-component of velocity was visualised in a transverse view of the rotor/d
 
 <img width="1000" alt="Tangential velocity component downstream of the rotor" src="images/CFD/Release2/C5_swirl_velocityY_p0.png" />
 
-*Figure 14. Downstream $y$-velocity component showing residual swirl at the free-delivery operating point.*
+*Figure 14. Downstream y-velocity component showing residual swirl at the free-delivery operating point.*
 
 This residual swirl represents kinetic energy that is not directly converted into static pressure in the present configuration.
 
