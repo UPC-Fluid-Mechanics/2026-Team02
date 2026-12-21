@@ -993,7 +993,8 @@ The Design reference speed is 1445 rpm. Therefore, the CFD rotational speed diff
 
 $$
 \frac{1450-1445}{1445}\times100
-=\boxed{0.35%}.
+=
+\boxed{0.35\%}.
 $$
 
 This difference is considered negligible for the present comparison.
