@@ -992,12 +992,10 @@ $$
 The Design reference speed is 1445 rpm. Therefore, the CFD rotational speed differs from the theoretical reference by only:
 
 $$
-\frac{1450-1445}{1445}\times100
-=
-\boxed{0.35\%}.
+\frac{1450-1445}{1445}\times100=0.35
 $$
 
-This difference is considered negligible for the present comparison.
+Therefore, the difference in rotational speed is **0.35%**, which is considered negligible for the present comparison.
 
 In SimScale, the MRF rotation was applied in the negative $x$ direction according to the adopted global-axis convention. This rotation direction produces the intended airflow from the upstream plenum towards the downstream duct, defined as the positive $x$ direction.
 
