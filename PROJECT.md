@@ -1,4 +1,4 @@
-# Theoretical design of an axial fan for tunnel ventilation — SODECA THT/IMP reference
+# Design, CFD analysis and experimental test-bench proposal for an axial fan for tunnel ventilation - SODECA THT/IMP reference
 
 ## 1.- Dimensions
 
