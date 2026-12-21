@@ -863,6 +863,8 @@ The reference parameters were:
 
 *Table 21. Isolated-airfoil reference parameters.*
 
+The external domain boundaries were defined as Freestream, the airfoil surface as a no-slip wall with wall-function treatment, and the two extrusion faces as Symmetry boundaries.
+
 Three successively refined meshes were generated while maintaining the same geometry, boundary conditions and local-refinement strategy. The final aerodynamic coefficients obtained from the integrated forces were:
 
 | Mesh | Approx. cells | C<sub>L</sub> | C<sub>D</sub> | Mean y<sup>+</sup> |
@@ -918,6 +920,10 @@ The main parameters were:
 | Design total-pressure loss | 5.368 Pa |
 
 *Table 23. Periodic cascade reference parameters.*
+
+The nominal case was defined using a velocity inlet with the relative velocity components listed above, a zero-gauge-pressure outlet, periodic lateral boundaries, a no-slip wall on the airfoil and Symmetry conditions on the extrusion faces. 
+
+The cascade incidence differs from the isolated-airfoil angle of attack used in C2 because it is defined from the inlet relative-flow angle, whereas the C2 angle is referenced to the mean relative-flow direction used in the D4 airfoil analysis.
 
 The final mesh contained 392,856 cells and included automatic boundary-layer cells around the blade. The mesh passed the SimScale topology check and the simulation was run for 1000 steady-state iterations using the $k-\omega$ SST model.
 
@@ -1042,7 +1048,9 @@ Convergence was evaluated using residuals together with the rotor torque and out
 
 *Figure 10. Residual evolution for the p<sub>2</sub> = 0 Pa operating point.*
 
-Although the residuals do not reach machine-level convergence, the monitored physical quantities become approximately stationary over the final iterations. Using the final 100 iterations of the free-delivery run:
+The residuals stabilised during the final part of the simulation, with final values approximately between $2\times10^{-4}$ and $1.2\times10^{-3}$. In addition, the monitored outlet axial velocity, outlet total pressure and rotor torque varied by less than 1% over the final iterations. The free-delivery solution was therefore considered sufficiently stable for the present engineering-level analysis.
+
+Using the final 100 iterations of the free-delivery run:
 
 $$
 \overline{U}_{x,2}=6.472\ \mathrm{m/s}, \qquad
@@ -1202,7 +1210,6 @@ This difference must be interpreted considering that the two models have differe
 At the same time, the CFD model itself has relevant numerical limitations:
 
 * grid independence was not demonstrated for the complete three-dimensional rotor;
-* the F4 mesh contains a small number of low-quality elements;
 * $y^+$ is not uniformly within the preferred wall-function range;
 * the MRF approach is steady and cannot reproduce inherently unsteady blade-passage or stall phenomena;
 * the outlet performance quantities are obtained from area-averaged monitors;
