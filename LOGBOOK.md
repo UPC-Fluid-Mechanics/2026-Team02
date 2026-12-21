@@ -166,12 +166,11 @@
 
 ### Assigned tasks
 - [x] Complete David's technical contribution to the project. Assigned to: David Lopez.
-- [ ] Replace the two remaining images in David's section. Assigned to: Pol Olivera and Daniel Manjón.
-- [ ] Complete the outstanding CFD tasks and integrate the final results into the report. Assigned to: Pol Olivera.
-- [ ] Complete the experimental instrumentation, uncertainty analysis, test bench design and User's Guide. Assigned to: Daniel Manjón.
-- [ ] Review the complete report against the Release 2 quality criteria and submit the final project by 2026-12-22. Assigned to: All team members.
+- [x] Replace the two remaining images in David's section. Assigned to: Pol Olivera and Daniel Manjón.
+- [x] Complete the outstanding CFD tasks and integrate the final results into the report. Assigned to: Pol Olivera.
+- [x] Complete the experimental instrumentation, uncertainty analysis, test bench design and User's Guide. Assigned to: Daniel Manjón.
 - [ ] Prepare and rehearse the final project presentation by 2027-01-08. Assigned to: All team members.
 
 ### Next meeting
 - Date: 2027-01-08
-- Main objective: deliver the final project presentation. By this date, all Release 2 requirements will have been addressed, the final report will have been submitted, and the team will have prepared and rehearsed the presentation.
+- Main objective: deliver the final project presentation, after the planned Release 2 submission on 2026-12-22.
