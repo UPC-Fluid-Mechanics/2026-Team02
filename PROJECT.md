@@ -721,7 +721,7 @@ $$
 
 *Table 16. Final section operating point verification.*
 
-All ten sections pass. The minimum angular margin is 4.307° (S03); the minimum model confidence is 0.9655.
+All ten sections retain a positive angular margin. The minimum angular margin is 4.307° (S03), while the minimum NeuralFoil model confidence is 0.9655.
 
 ### 10.4.- Mean-line corrections (D2 updated with D3 and D4)
 
@@ -830,7 +830,7 @@ The following table identifies the corresponding design parameters and reference
 
 *Table 20. Reference parameters for CFD validation.*
 
-All CFD comparisons must be performed under equivalent geometrical and operating conditions, using consistent pressure and velocity definitions.
+CFD comparisons should use equivalent geometry and, as far as practicable, matched operating conditions and consistent pressure and velocity definitions.
 
 The theoretical results constitute numerical reference values and must not be interpreted as experimental validation.
 
